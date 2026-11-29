@@ -1,174 +1,192 @@
 /**
- * skye | Minimal Devfolio
- * Portfolio Data Constants & Content Architecture
+ * skye | Strictly Extracted Repository Data
+ * Zero invented metrics, zero hype copy, zero placeholder links.
  */
 
-export interface TechTag {
-  name: string;
-  icon: string;
-  tooltip: string;
-  category: 'stack' | 'build' | 'vibe';
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  badge: string;
-  description: string;
-  tags: string[];
-  repoUrl: string;
-  liveUrl?: string;
-  liveLabel?: string;
-  icon?: string;
-}
-
-export interface SocialLink {
-  id: string;
-  name: string;
-  url: string;
-  icon: string;
-  handle?: string;
-  ariaLabel: string;
-  title: string;
-}
+import type { ConnectLink, ProjectItem, StackGroup } from '../types.js';
 
 export const PORTFOLIO_DATA = {
+  githubUsername: 'skykoderhere',
   profile: {
-    name: 'skye',
-    tagline: 'building android mods & clean web tools',
-    headingMain: 'crafting clean code,',
-    headingSub: 'android mods & bots.',
-    bio: '19yo developer from earth. lead @pawjects. crafting android mods, lightweight web apps, and telegram bots with zero bloat.',
-    bioLead: 'hey, i’m skye — a 19yo developer building android mods, clean web tools, and automation bots. mostly tinkering with android apps, writing handy telegram bots, and engineering lightweight web tools with pure amoled black and smooth ui. keeping things simple, fast, and chill.',
-    quote: '“code hard. live slow.” 🌿',
-    avatar: 'assets/avatar.png'
+    fullName: 'Biswanath Das',
+    alias: 'Sky',
+    handle: '@skykoderhere',
+    location: 'West Bengal, India',
+    availability: 'Available for remote development and collaborations',
+    role: 'Founder & Lead Developer at Pawjects',
+    summary:
+      '19-year-old developer working on Android app modifications, lightweight web applications, PWAs, and Telegram automation bots. I maintain open-source tools and media clients under the Pawjects organisation.',
+    motto: 'Code hard. Live slow.',
+    avatar: 'assets/avatar.png',
+    telegramUrl: 'https://t.me/skykoderhere',
+    email: 'skykoderhere@gmail.com',
+    portfolioUrl: 'https://skye.is-a.dev',
+    githubUrl: 'https://github.com/skykoderhere'
   },
-  ecosystem: {
-    badge: 'OPEN-SOURCE ECOSYSTEM',
-    name: 'PAWJECTS ORGANISATION',
-    role: 'lead developer',
-    description: 'our central open-source home dedicated to crafting android mods, privacy-first media players, and developer utilities. building software with zero bloat and clean design.',
+  nowPlaying: {
+    track: 'Gone, Gone, Gone',
+    artist: 'Phillip Phillips',
+    durationSeconds: 209,
+    initialElapsedSeconds: 98
+  },
+  pawjects: {
+    name: 'Pawjects Organisation',
+    role: 'Founder & Lead Developer',
+    description:
+      'Open-source group hosting my Android mods, media players, and browser-based developer tools.',
     hubUrl: 'https://pawjects.github.io/',
     orgUrl: 'https://github.com/pawjects'
   },
-  stackTags: [
-    { name: 'Python', icon: 'fab fa-python', tooltip: 'Python (Scripts, Automation & Backend)', category: 'stack' },
-    { name: 'Kotlin', icon: 'fab fa-android', tooltip: 'Kotlin (Android Apps & Mods)', category: 'stack' },
-    { name: 'Java', icon: 'fab fa-java', tooltip: 'Java (Android SDK & Reverse Eng)', category: 'stack' },
-    { name: 'JavaScript', icon: 'fab fa-js', tooltip: 'JavaScript (ES6+ Web Applications)', category: 'stack' },
-    { name: 'Node.js', icon: 'fab fa-node-js', tooltip: 'Node.js (Server Runtime & CLI)', category: 'stack' },
-    { name: 'Express', icon: 'fab fa-bolt', tooltip: 'Express.js (Microservices & APIs)', category: 'stack' },
-    { name: 'HTML5', icon: 'fab fa-html5', tooltip: 'HTML5 (Semantic Web Architecture)', category: 'stack' },
-    { name: 'CSS3', icon: 'fab fa-css3-alt', tooltip: 'CSS3 (Modern AMOLED & Layouts)', category: 'stack' },
-    { name: 'Git', icon: 'fab fa-git-alt', tooltip: 'Git (Version Control & Collaboration)', category: 'stack' },
-    { name: 'Linux', icon: 'fab fa-linux', tooltip: 'Linux (Kernel, Bash & Systems)', category: 'stack' },
-    { name: 'Smali', icon: 'fas fa-wrench', tooltip: 'Smali (APK Bytecode Disassembly)', category: 'stack' },
-    { name: 'Telegram API', icon: 'fab fa-telegram', tooltip: 'Telegram Bot API (Automation & Bots)', category: 'stack' }
-  ] as TechTag[],
-  buildTags: [
-    { name: 'Android Mods', icon: 'fab fa-android', tooltip: 'Custom UI, iOS emojis & Material You', category: 'build' },
-    { name: 'Telegram Bots', icon: 'fab fa-telegram-plane', tooltip: 'Automation bots, channel utils & distribution', category: 'build' },
-    { name: 'Web Apps', icon: 'fas fa-globe', tooltip: 'Lightweight AMOLED web tools & clients', category: 'build' },
-    { name: 'AMOLED UI', icon: 'fas fa-moon', tooltip: 'True-black minimal interfaces & micro-interactions', category: 'build' },
-    { name: 'Reverse Eng', icon: 'fas fa-wrench', tooltip: 'Smali bytecode disassembly & APK patching', category: 'build' },
-    { name: 'Automation', icon: 'fas fa-terminal', tooltip: 'Python & Bash workflow automation', category: 'build' }
-  ] as TechTag[],
-  vibeTags: [
-    { name: 'AMOLED Setups', icon: 'fas fa-palette', tooltip: 'Deep black aesthetics & minimalist setups', category: 'vibe' },
-    { name: 'Slow Living', icon: 'fas fa-wind', tooltip: 'Quiet riverside walks & calm headspace', category: 'vibe' },
-    { name: 'Photography', icon: 'fas fa-camera', tooltip: 'Moody frames, architecture & muted tones', category: 'vibe' },
-    { name: 'Cats & Tea', icon: 'fas fa-paw', tooltip: 'Patient coding, cats & warm green tea', category: 'vibe' },
-    { name: 'Lo-Fi Beats', icon: 'fas fa-headphones', tooltip: 'Mellow background grooves for focus', category: 'vibe' },
-    { name: 'Open Source', icon: 'fas fa-code-branch', tooltip: 'Building public tools & community repos', category: 'vibe' }
-  ] as TechTag[],
+  stackGroups: [
+    {
+      label: 'Languages',
+      items: ['Java', 'Kotlin', 'JavaScript', 'Python', 'HTML', 'CSS']
+    },
+    {
+      label: 'Android & Reverse Engineering',
+      items: ['Android SDK', 'Smali', 'Material You']
+    },
+    {
+      label: 'Web, Backend & Bots',
+      items: ['Node.js', 'Express', 'Firebase', 'PWA', 'Telegram API']
+    },
+    {
+      label: 'Environment & Tooling',
+      items: ['Linux', 'Termux', 'Git']
+    }
+  ] as StackGroup[],
   projects: [
     {
       id: 'pawgram',
       title: 'PawGram',
-      badge: 'Android Mod',
-      description: 'instagram mod featuring ios emojis, clean typography & material you elements.',
-      tags: ['Android Mod', 'Smali'],
-      repoUrl: 'https://github.com/pawjects/PawGram'
-    },
-    {
-      id: 'pawtube',
-      title: 'PawTube',
-      badge: 'Media Player',
-      description: 'lightweight, distraction-free video player built for clean, smooth streaming.',
-      tags: ['Video', 'Streaming'],
-      repoUrl: 'https://github.com/pawjects/PawTube'
+      category: 'Android Mod',
+      description:
+        'Modified Instagram client for Android adding iOS emoji rendering, cleaner typography overrides, and Material You theming.',
+      tags: ['Android', 'Smali', 'Material You'],
+      repoUrl: 'https://github.com/pawjects/PawGram',
+      spanClass: 'proj-wide',
+      surface: 'yellow'
     },
     {
       id: 'pawtify',
       title: 'Pawtify',
-      badge: 'Web Music',
-      description: 'pipedapi-powered web music player with spotify-inspired dark ui.',
-      tags: ['Audio', 'PipedAPI'],
+      category: 'Web Audio Client',
+      description:
+        'Browser music player backed by PipedAPI with a dark Spotify-style playback interface.',
+      tags: ['JavaScript', 'PipedAPI', 'Web App'],
       repoUrl: 'https://github.com/pawjects/Pawtify',
       liveUrl: 'https://pawtify-meow.vercel.app',
-      liveLabel: 'live',
-      icon: 'fas fa-play'
+      liveLabel: 'Live App',
+      spanClass: 'proj-narrow',
+      surface: 'white'
+    },
+    {
+      id: 'pawtube',
+      title: 'PawTube',
+      category: 'Media Player',
+      description:
+        'Lightweight, distraction-free Android video player focused on direct playback without feed clutter.',
+      tags: ['Android', 'Video', 'Streaming'],
+      repoUrl: 'https://github.com/pawjects/PawTube',
+      spanClass: 'proj-narrow',
+      surface: 'paper'
     },
     {
       id: 'pawide',
       title: 'PawIDE',
-      badge: 'Dev Sandbox',
-      description: 'quick in-browser frontend html/css/js playground & code compiler.',
-      tags: ['JavaScript', 'Compiler'],
-      repoUrl: 'https://pawjects.github.io/PawIDE/',
+      category: 'In-Browser Sandbox',
+      description:
+        'Client-side HTML, CSS, and JavaScript editor and live preview sandbox running directly in the browser.',
+      tags: ['HTML', 'CSS', 'JavaScript'],
+      repoUrl: 'https://github.com/pawjects/PawIDE',
       liveUrl: 'https://pawjects.github.io/PawIDE/',
-      liveLabel: 'ide',
-      icon: 'fas fa-code'
+      liveLabel: 'Open IDE',
+      spanClass: 'proj-wide',
+      surface: 'white'
     }
   ] as ProjectItem[],
-  socials: [
-    {
-      id: 'twitter',
-      name: 'X (Twitter)',
-      url: 'https://x.com/skykoderhere',
-      icon: 'fab fa-x-twitter',
-      ariaLabel: 'X (Twitter)',
-      title: 'X (Twitter)'
-    },
+  connectLinks: [
     {
       id: 'github',
       name: 'GitHub',
+      detail: 'github.com/skykoderhere',
       url: 'https://github.com/skykoderhere',
-      icon: 'fab fa-github',
-      ariaLabel: 'GitHub',
-      title: 'GitHub'
+      variant: 'dark'
+    },
+    {
+      id: 'telegram',
+      name: 'Telegram',
+      detail: 't.me/skykoderhere',
+      url: 'https://t.me/skykoderhere',
+      variant: 'blue'
     },
     {
       id: 'linkedin',
       name: 'LinkedIn',
+      detail: 'linkedin.com/in/skykoderhere',
       url: 'https://linkedin.com/in/skykoderhere',
-      icon: 'fab fa-linkedin-in',
-      ariaLabel: 'LinkedIn',
-      title: 'LinkedIn'
+      variant: 'white'
+    },
+    {
+      id: 'email',
+      name: 'Email',
+      detail: 'skykoderhere@gmail.com',
+      url: 'mailto:skykoderhere@gmail.com',
+      variant: 'yellow'
+    },
+    {
+      id: 'pawjects-org',
+      name: 'Pawjects Org',
+      detail: 'github.com/pawjects',
+      url: 'https://github.com/pawjects',
+      variant: 'white'
+    },
+    {
+      id: 'pawjects-hub',
+      name: 'Pawjects Hub',
+      detail: 'pawjects.github.io',
+      url: 'https://pawjects.github.io/',
+      variant: 'white'
+    },
+    {
+      id: 'portfolio',
+      name: 'Portfolio',
+      detail: 'skye.is-a.dev',
+      url: 'https://skye.is-a.dev',
+      variant: 'white'
+    },
+    {
+      id: 'twitter',
+      name: 'Twitter / X',
+      detail: 'x.com/skykoderhere',
+      url: 'https://x.com/skykoderhere',
+      variant: 'white'
     },
     {
       id: 'instagram',
       name: 'Instagram',
+      detail: 'instagram.com/skykoderhere',
       url: 'https://www.instagram.com/skykoderhere',
-      icon: 'fab fa-instagram',
-      ariaLabel: 'Instagram',
-      title: 'Instagram'
-    },
-    {
-      id: 'buymeacoffee',
-      name: 'Buy Me a Coffee',
-      url: 'https://buymeacoffee.com/skykoderhere',
-      icon: 'fas fa-mug-hot',
-      ariaLabel: 'Buy Me a Coffee',
-      title: 'Buy Me a Coffee (@skykoderhere)'
+      variant: 'white'
     },
     {
       id: 'linktree',
       name: 'Linktree',
+      detail: 'linktr.ee/skykoderhere',
       url: 'https://linktr.ee/skykoderhere',
-      icon: 'fas fa-link',
-      ariaLabel: 'Linktree',
-      title: 'Linktree (@skykoderhere)'
+      variant: 'white'
+    },
+    {
+      id: 'buymeacoffee',
+      name: 'Buy Me a Coffee',
+      detail: 'buymeacoffee.com/skykoderhere',
+      url: 'https://buymeacoffee.com/skykoderhere',
+      variant: 'white'
     }
-  ] as SocialLink[]
+  ] as ConnectLink[],
+  footer: {
+    heading: 'Links & Contact',
+    note: 'Direct messages on Telegram or email are the fastest way to reach me regarding remote work, Android engineering, or open-source projects.',
+    copyright: '© 2026 Biswanath Das (Sky) · skye.is-a.dev'
+  }
 };

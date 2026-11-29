@@ -1,33 +1,44 @@
 /**
- * skye | Minimal Devfolio
- * TypeScript Type Definitions
+ * skye | Portfolio Type Definitions
  */
 
-export interface CursorState {
-  mouseX: number;
-  mouseY: number;
-  ringX: number;
-  ringY: number;
-  glowX: number;
-  glowY: number;
-  isActive: boolean;
-}
-
-export interface SectionBoundary {
+export interface ProjectItem {
   id: string;
-  top: number;
-  height: number;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  repoUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  spanClass: 'proj-wide' | 'proj-narrow';
+  surface: 'yellow' | 'white' | 'paper';
 }
 
-declare global {
-  interface Window {
-    gsap?: {
-      set: (targets: unknown, vars: Record<string, unknown>) => void;
-      fromTo: (
-        targets: unknown,
-        fromVars: Record<string, unknown>,
-        toVars: Record<string, unknown>
-      ) => void;
-    };
-  }
+export interface StackGroup {
+  label: string;
+  items: string[];
+}
+
+export interface ConnectLink {
+  id: string;
+  name: string;
+  detail: string;
+  url: string;
+  variant: 'dark' | 'blue' | 'yellow' | 'white';
+}
+
+export interface GitHubUserResponse {
+  public_repos?: number;
+  followers?: number;
+  following?: number;
+  updated_at?: string;
+}
+
+export interface GitHubRepoResponse {
+  name: string;
+  html_url: string;
+  pushed_at: string;
+  language: string | null;
+  description: string | null;
 }

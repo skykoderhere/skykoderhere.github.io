@@ -14,11 +14,11 @@ export function triggerHaptic(intensity: number = 8): void {
 }
 
 export function initHaptics(): void {
-  const interactiveElements: NodeListOf<HTMLElement> = document.querySelectorAll(
-    'a, button, .tag-compact, .tab-btn'
+  const interactiveElements = document.querySelectorAll<HTMLElement>(
+    'a, button'
   );
 
-  interactiveElements.forEach((el: HTMLElement) => {
-    el.addEventListener('click', () => triggerHaptic(10));
+  interactiveElements.forEach((el) => {
+    el.addEventListener('click', () => triggerHaptic(8));
   });
 }
