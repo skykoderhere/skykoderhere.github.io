@@ -14,6 +14,7 @@ export function renderNavbar(): HTMLElement {
         <a href="#top" class="brand-mark" aria-label="Biswanath Das homepage">skye.</a>
 
         <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#contributions" class="site-nav-link">Activity</a>
             <a href="#stack" class="site-nav-link">Stack</a>
             <a href="#projects" class="site-nav-link">Projects</a>
             <a href="#pawjects" class="site-nav-link">Pawjects</a>

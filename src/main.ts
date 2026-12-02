@@ -5,7 +5,11 @@
 
 import { injectStyles } from './ui/styles.js';
 import { mountApplication } from './ui/layout.js';
-import { initGitHubTelemetry, initNowPlayingWidget } from './githubTelemetry.js';
+import {
+  initContributionSnake,
+  initGitHubTelemetry,
+  initNowPlayingWidget
+} from './githubTelemetry.js';
 import { initHaptics } from './haptics.js';
 
 export function initApp(): void {
@@ -13,6 +17,7 @@ export function initApp(): void {
   mountApplication('app');
   initNowPlayingWidget();
   initGitHubTelemetry();
+  initContributionSnake();
   initHaptics();
 }
 

@@ -3,10 +3,31 @@
  * Zero invented metrics, zero hype copy, zero placeholder links.
  */
 
-import type { ConnectLink, ProjectItem, StackGroup } from '../types.js';
+import type {
+  ConnectLink,
+  ContributionSnakeConfig,
+  ProjectItem,
+  StackGroup
+} from '../types.js';
 
 export const PORTFOLIO_DATA = {
   githubUsername: 'skykoderhere',
+  contributionSnake: {
+    repo: 'skykoderhere/skykoderhere',
+    branch: 'output',
+    workflowName: 'Generate Contribution Snake',
+    workflowPath: '.github/workflows/snake.yml',
+    workflowUrl: 'https://github.com/skykoderhere/skykoderhere/actions/workflows/snake.yml',
+    workflowFileUrl:
+      'https://github.com/skykoderhere/skykoderhere/blob/main/.github/workflows/snake.yml',
+    darkSvgUrl:
+      'https://raw.githubusercontent.com/skykoderhere/skykoderhere/output/github-contribution-grid-snake-dark.svg',
+    lightSvgUrl:
+      'https://raw.githubusercontent.com/skykoderhere/skykoderhere/output/github-contribution-grid-snake.svg',
+    scheduleNote: 'Updated every 12h via snake.yml',
+    aspectWidth: 880,
+    aspectHeight: 192
+  } as ContributionSnakeConfig,
   profile: {
     fullName: 'Biswanath Das',
     alias: 'Sky',
