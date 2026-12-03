@@ -178,48 +178,19 @@ export function initNowPlayingWidget(): void {
 }
 
 export function initContributionSnake(): void {
-  const { darkSvgUrl, lightSvgUrl } = PORTFOLIO_DATA.contributionSnake;
+  const { darkSvgUrl } = PORTFOLIO_DATA.contributionSnake;
   const stage = document.getElementById('snake-stage');
-  const footerBand = document.getElementById('snake-footer-band');
   const img = document.getElementById('gh-snake-img') as HTMLImageElement | null;
-  const loadingEl = document.getElementById('snake-loading');
   const fallbackEl = document.getElementById('snake-fallback');
-  const darkBtn = document.getElementById('snake-theme-dark') as HTMLButtonElement | null;
-  const lightBtn = document.getElementById('snake-theme-light') as HTMLButtonElement | null;
-  const replayBtn = document.getElementById('snake-replay-btn') as HTMLButtonElement | null;
   const retryBtn = document.getElementById('snake-retry-btn') as HTMLButtonElement | null;
 
   if (!stage || !img) return;
 
-  let currentTheme: 'dark' | 'light' = 'dark';
-
   function setVisualState(state: 'loading' | 'ready' | 'error'): void {
     if (!stage) return;
     stage.dataset.state = state;
-    if (loadingEl) {
-      loadingEl.hidden = state !== 'loading';
-    }
     if (fallbackEl) {
       fallbackEl.hidden = state !== 'error';
-    }
-  }
-
-  function loadSnake(theme: 'dark' | 'light', cacheBust: boolean): void {
-    currentTheme = theme;
-    if (stage) stage.dataset.theme = theme;
-    if (footerBand) footerBand.dataset.theme = theme;
-
-    darkBtn?.classList.toggle('is-active', theme === 'dark');
-    darkBtn?.setAttribute('aria-pressed', String(theme === 'dark'));
-    lightBtn?.classList.toggle('is-active', theme === 'light');
-    lightBtn?.setAttribute('aria-pressed', String(theme === 'light'));
-
-    const baseUrl = theme === 'dark' ? darkSvgUrl : lightSvgUrl;
-    const targetUrl = cacheBust ? `${baseUrl}?t=${Date.now()}` : baseUrl;
-
-    setVisualState('loading');
-    if (img) {
-      img.src = targetUrl;
     }
   }
 
@@ -235,26 +206,11 @@ export function initContributionSnake(): void {
     setVisualState(img.naturalWidth > 0 ? 'ready' : 'error');
   }
 
-  darkBtn?.addEventListener('click', () => {
-    if (currentTheme === 'dark' && stage.dataset.state === 'ready') return;
-    triggerHaptic(8);
-    loadSnake('dark', false);
-  });
-
-  lightBtn?.addEventListener('click', () => {
-    if (currentTheme === 'light' && stage.dataset.state === 'ready') return;
-    triggerHaptic(8);
-    loadSnake('light', false);
-  });
-
-  replayBtn?.addEventListener('click', () => {
-    triggerHaptic(8);
-    loadSnake(currentTheme, true);
-  });
-
   retryBtn?.addEventListener('click', () => {
     triggerHaptic(8);
-    loadSnake(currentTheme, true);
+    setVisualState('loading');
+    img.src = `${darkSvgUrl}?t=${Date.now()}`;
   });
 }
+
 

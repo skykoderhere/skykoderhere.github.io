@@ -44,16 +44,9 @@ export interface GitHubRepoResponse {
 }
 
 export interface ContributionSnakeConfig {
-  repo: string;
-  branch: string;
-  workflowName: string;
-  workflowPath: string;
-  workflowUrl: string;
-  workflowFileUrl: string;
   darkSvgUrl: string;
-  lightSvgUrl: string;
-  scheduleNote: string;
   aspectWidth: number;
   aspectHeight: number;
 }
+
 
