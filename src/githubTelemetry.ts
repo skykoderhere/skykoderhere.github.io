@@ -186,7 +186,7 @@ export function initContributionSnake(): void {
 
   if (!stage || !img) return;
 
-  function setVisualState(state: 'loading' | 'ready' | 'error'): void {
+  function setVisualState(state: 'ready' | 'error'): void {
     if (!stage) return;
     stage.dataset.state = state;
     if (fallbackEl) {
@@ -202,15 +202,16 @@ export function initContributionSnake(): void {
     setVisualState('error');
   });
 
-  if (img.complete) {
-    setVisualState(img.naturalWidth > 0 ? 'ready' : 'error');
+  if (img.complete && img.naturalWidth === 0) {
+    setVisualState('error');
   }
 
   retryBtn?.addEventListener('click', () => {
     triggerHaptic(8);
-    setVisualState('loading');
+    setVisualState('ready');
     img.src = `${darkSvgUrl}?t=${Date.now()}`;
   });
 }
+
 
 

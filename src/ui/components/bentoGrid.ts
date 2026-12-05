@@ -235,21 +235,19 @@ export function renderBentoPortfolio(): HTMLElement {
             class="bento-card card-charcoal span-4 snake-card"
             aria-label="GitHub Contribution Graph"
         >
-            <div class="snake-stage" id="snake-stage" data-state="loading">
-                <div class="snake-stage-scroll">
-                    <div class="snake-viewport">
-                        <img
-                            id="gh-snake-img"
-                            class="snake-img"
-                            src="${contributionSnake.darkSvgUrl}"
-                            width="${contributionSnake.aspectWidth}"
-                            height="${contributionSnake.aspectHeight}"
-                            alt="GitHub contribution snake graph for @${githubUsername}"
-                            referrerpolicy="no-referrer"
-                            loading="eager"
-                            decoding="async"
-                        />
-                    </div>
+            <div class="snake-stage" id="snake-stage" data-state="ready">
+                <div class="snake-viewport">
+                    <img
+                        id="gh-snake-img"
+                        class="snake-img"
+                        src="${contributionSnake.darkSvgUrl}"
+                        width="${contributionSnake.aspectWidth}"
+                        height="${contributionSnake.aspectHeight}"
+                        alt="GitHub contribution snake graph for @${githubUsername}"
+                        referrerpolicy="no-referrer"
+                        loading="eager"
+                        decoding="async"
+                    />
                 </div>
 
                 <div class="snake-fallback" id="snake-fallback" hidden>

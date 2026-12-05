@@ -723,20 +723,15 @@ img {
    4. GitHub Contribution Snake Chart (md:col-span-4, Matte Charcoal #141414)
    ========================================================================== */
 .snake-card {
-    padding: 20px 24px;
+    padding: 14px 24px 22px;
     gap: 0;
+    justify-content: center;
     overflow: hidden;
 }
 
 .snake-stage {
     position: relative;
     width: 100%;
-}
-
-.snake-stage-scroll {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
 
 .snake-viewport {
@@ -751,14 +746,9 @@ img {
     width: 100%;
     height: auto;
     display: block;
-    transition: opacity 0.18s ease;
 }
 
-.snake-stage[data-state='loading'] .snake-img {
-    opacity: 0;
-}
-
-.snake-stage[data-state='error'] .snake-stage-scroll {
+.snake-stage[data-state='error'] .snake-viewport {
     display: none;
 }
 
@@ -1193,17 +1183,13 @@ img {
     }
 
     .snake-card {
-        padding: 16px;
+        padding: 10px 14px 16px;
     }
 
     .projects-header-band,
     .project-cell,
     .pawjects-band {
         padding: 20px;
-    }
-
-    .snake-viewport {
-        min-width: 600px;
     }
 
     .intro-identity {
