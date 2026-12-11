@@ -1,6 +1,6 @@
 /**
- * Standalone 3-Zone Top Bar
- * [Brand wordmark] — [4 single-line links] — [1 primary action]
+ * Compact 48px Sticky Swiss Top Bar
+ * Left: skye. — Right: [PROJECTS] [STACK] [CONTACT] + @skykoderhere Telegram link
  */
 
 import { PORTFOLIO_DATA } from '../../data/portfolioData.js';
@@ -13,23 +13,26 @@ export function renderNavbar(): HTMLElement {
     <div class="site-header-inner">
         <a href="#top" class="brand-mark" aria-label="Biswanath Das homepage">skye.</a>
 
-        <nav class="site-nav" aria-label="Primary navigation">
-            <a href="#contributions" class="site-nav-link">Activity</a>
-            <a href="#stack" class="site-nav-link">Stack</a>
-            <a href="#projects" class="site-nav-link">Projects</a>
-            <a href="#pawjects" class="site-nav-link">Pawjects</a>
-            <a href="#connect" class="site-nav-link">Connect</a>
-        </nav>
+        <div class="header-right">
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#projects" class="site-nav-link">[PROJECTS]</a>
+                <a href="#stack" class="site-nav-link">[STACK]</a>
+                <a href="#contact" class="site-nav-link">[CONTACT]</a>
+            </nav>
 
-        <a
-            href="${PORTFOLIO_DATA.profile.telegramUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nb-button nb-button-yellow nb-button-sm"
-        >
-            <span>Telegram</span>
-            <span aria-hidden="true">↗</span>
-        </a>
+            <span class="header-divider" aria-hidden="true"></span>
+
+            <a
+                href="${PORTFOLIO_DATA.profile.telegramUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="header-handle-link"
+                aria-label="Message @skykoderhere on Telegram"
+            >
+                <span>${PORTFOLIO_DATA.profile.handle}</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
     </div>
   `;
 

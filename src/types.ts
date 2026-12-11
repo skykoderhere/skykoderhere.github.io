@@ -11,8 +11,6 @@ export interface ProjectItem {
   repoUrl: string;
   liveUrl?: string;
   liveLabel?: string;
-  spanClass: 'proj-wide' | 'proj-narrow';
-  surface: 'yellow' | 'white' | 'paper';
 }
 
 export interface StackGroup {
@@ -25,7 +23,6 @@ export interface ConnectLink {
   name: string;
   detail: string;
   url: string;
-  variant: 'dark' | 'blue' | 'yellow' | 'white';
 }
 
 export interface GitHubUserResponse {
@@ -48,5 +45,3 @@ export interface ContributionSnakeConfig {
   aspectWidth: number;
   aspectHeight: number;
 }
-
-
