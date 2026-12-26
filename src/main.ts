@@ -10,6 +10,13 @@ import {
   initGitHubTelemetry,
   initNowPlayingWidget
 } from './githubTelemetry.js';
+import {
+  initActiveNavTracking,
+  initMobileMenu,
+  initScrollProgressRuler,
+  initStackTabs
+} from './ui/interactions.js';
+import { initProjectModal } from './ui/components/projectModal.js';
 import { initHaptics } from './haptics.js';
 
 export function initApp(): void {
@@ -18,6 +25,11 @@ export function initApp(): void {
   initNowPlayingWidget();
   initGitHubTelemetry();
   initContributionSnake();
+  initScrollProgressRuler();
+  initActiveNavTracking();
+  initMobileMenu();
+  initStackTabs();
+  initProjectModal();
   initHaptics();
 }
 

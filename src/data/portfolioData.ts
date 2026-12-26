@@ -1,17 +1,19 @@
 /**
- * skye | Strictly Extracted Repository Data
- * Zero invented metrics, zero hype copy, zero placeholder links.
+ * skye | Portfolio Data
+ * Preserves full profile details, live personal & Pawjects org GitHub endpoints, curated playlist, and all 6 Pawjects entries.
  */
 
 import type {
   ConnectLink,
   ContributionSnakeConfig,
   ProjectItem,
-  StackGroup
+  StackGroup,
+  TrackItem
 } from '../types.js';
 
 export const PORTFOLIO_DATA = {
   githubUsername: 'skykoderhere',
+  githubOrgName: 'pawjects',
   contributionSnake: {
     darkSvgUrl:
       'https://raw.githubusercontent.com/skykoderhere/skykoderhere/output/github-contribution-grid-snake-dark.svg',
@@ -20,13 +22,13 @@ export const PORTFOLIO_DATA = {
   } as ContributionSnakeConfig,
   profile: {
     fullName: 'Biswanath Das',
-    alias: 'Sky',
+    alias: 'sky',
     handle: '@skykoderhere',
     location: 'West Bengal, India',
-    availability: 'Available for remote development and collaborations',
-    role: 'Founder & Lead Developer at Pawjects',
+    availability: 'Open to remote work and collaborations.',
+    role: 'Founder & Lead Developer · Pawjects',
     summary:
-      '19-year-old developer working on Android app modifications, lightweight web applications, PWAs, and Telegram automation bots. I maintain open-source tools and media clients under the Pawjects organisation.',
+      '19yo developer building Android mods, web apps, PWAs, and Telegram bots under Pawjects.',
     motto: 'Code hard. Live slow.',
     avatar: 'assets/avatar.png',
     telegramUrl: 'https://t.me/skykoderhere',
@@ -34,86 +36,197 @@ export const PORTFOLIO_DATA = {
     portfolioUrl: 'https://skye.is-a.dev',
     githubUrl: 'https://github.com/skykoderhere'
   },
-  nowPlaying: {
-    track: 'Gone, Gone, Gone',
-    artist: 'Phillip Phillips',
-    durationSeconds: 209,
-    initialElapsedSeconds: 98
-  },
+  playlist: [
+    {
+      track: 'Gone, Gone, Gone',
+      artist: 'Phillip Phillips',
+      durationSeconds: 209,
+      initialElapsedSeconds: 98
+    },
+    {
+      track: 'Midnight City',
+      artist: 'M83',
+      durationSeconds: 243
+    },
+    {
+      track: 'Sunflower',
+      artist: 'Post Malone & Swae Lee',
+      durationSeconds: 158
+    },
+    {
+      track: 'Feel Good Inc.',
+      artist: 'Gorillaz',
+      durationSeconds: 222
+    }
+  ] as TrackItem[],
   pawjects: {
-    name: 'Pawjects Organisation',
-    role: 'Founder & Lead Developer',
+    name: 'Pawjects',
+    role: 'Founder & Lead Developer · est. 2025',
     description:
-      'Open-source group hosting my Android mods, media players, and browser-based developer tools.',
+      'Open-source org founded in 2025, formerly PawDevs.',
     hubUrl: 'https://pawjects.github.io/',
     orgUrl: 'https://github.com/pawjects'
   },
   stackGroups: [
     {
+      id: 'languages',
       label: 'Languages',
+      shortLabel: 'Languages',
       items: ['Java', 'Kotlin', 'JavaScript', 'Python', 'HTML', 'CSS']
     },
     {
+      id: 'android',
       label: 'Android & Reverse Engineering',
+      shortLabel: 'Android & RE',
       items: ['Android SDK', 'Smali', 'Material You']
     },
     {
+      id: 'web-bots',
       label: 'Web, Backend & Bots',
+      shortLabel: 'Web & Bots',
       items: ['Node.js', 'Express', 'Firebase', 'PWA', 'Telegram API']
     },
     {
+      id: 'environment',
       label: 'Environment & Tooling',
+      shortLabel: 'Environment',
       items: ['Linux', 'Termux', 'Git']
     }
   ] as StackGroup[],
   projects: [
     {
-      id: 'pawgram',
-      title: 'PawGram',
-      category: 'Android Mod',
+      id: 'pawjects',
+      index: '01',
+      title: 'Pawjects',
+      category: 'Core',
       description:
-        'Modified Instagram client for Android adding iOS emoji rendering, cleaner typography overrides, and Material You theming.',
-      tags: ['Android', 'Smali', 'Material You'],
+        'Open-source ecosystem founded in 2025 (formerly PawDevs).',
+      overview:
+        'Pawjects is the umbrella organisation founded in 2025 (formerly PawDevs) that consolidates open-source Android client modifications, lightweight web applications, PWAs, and Telegram automation bots under one roof.',
+      tags: ['Open Source', 'Est. 2025'],
+      specs: [
+        { label: 'Name history', value: 'PawDevs -> Pawjects (2025)' },
+        { label: 'Scope', value: 'Android mods, web apps, PWAs, Telegram bots' },
+        { label: 'Organisation', value: 'github.com/pawjects' },
+        { label: 'Telegram', value: '@pawjects' }
+      ],
+      liveUrl: 'https://pawjects.github.io',
+      liveLabel: 'Site',
+      repoUrl: 'https://github.com/pawjects',
+      repoLabel: 'GitHub',
+      handleLabel: 'Telegram: @pawjects',
+      spanClass: 'proj-narrow',
+      surface: 'paper'
+    },
+    {
+      id: 'pawgram',
+      index: '02',
+      title: 'PawGram',
+      category: 'Android & Bots',
+      description:
+        'Modified Android Instagram forks (PawGram, PawGram CI, PawGram X) built on Instafel patcher core.',
+      overview:
+        'A family of modified Android Instagram client forks (PawGram, PawGram CI, and PawGram X). PawGram CI builds unclone armeabi-v7a and arm64-v8a APKs on top of the Instafel patcher core, exposing Developer Options and Metaconfig overrides via an injected Document Provider.',
+      tags: ['Android', 'Smali', 'Instafel'],
+      specs: [
+        { label: 'Variants', value: 'PawGram, PawGram CI, PawGram X' },
+        { label: 'Build type', value: 'Unclone APK (armeabi-v7a / arm64-v8a)' },
+        { label: 'Patcher core', value: 'Instafel patcher core' },
+        { label: 'Overrides', value: 'Developer Options & Metaconfig via injected Document Provider' },
+        { label: 'Telegram', value: '@pawgramapp' }
+      ],
+      liveUrl: 'https://pawgram-meow.vercel.app',
+      liveLabel: 'Site',
       repoUrl: 'https://github.com/pawjects/PawGram',
+      repoLabel: 'Releases',
+      githubRepoName: 'PawGram',
+      handleLabel: 'Telegram: @pawgramapp',
       spanClass: 'proj-wide',
       surface: 'yellow'
     },
     {
       id: 'pawtify',
+      index: '03',
       title: 'Pawtify',
-      category: 'Web Audio Client',
+      category: 'Web & PWA',
       description:
-        'Browser music player backed by PipedAPI with a dark Spotify-style playback interface.',
-      tags: ['JavaScript', 'PipedAPI', 'Web App'],
-      repoUrl: 'https://github.com/pawjects/Pawtify',
+        'AMOLED-dark music PWA with Material 3 UI, synced lyrics, gestures, and a Python CLI client.',
+      overview:
+        'A compact AMOLED-dark music PWA featuring Material 3 styling, Spotify-inspired green accents, synced lyrics, and touch gestures. Ships alongside a Python CLI client distributed through pawtify.py and install.sh.',
+      tags: ['PWA', 'Material 3', 'Python CLI'],
+      specs: [
+        { label: 'Format', value: 'Progressive Web App + Python CLI client' },
+        { label: 'UI design', value: 'Compact AMOLED-dark Material 3' },
+        { label: 'Features', value: 'Synced lyrics, gestures, Spotify-inspired accents' },
+        { label: 'CLI files', value: 'pawtify.py, install.sh' }
+      ],
       liveUrl: 'https://pawtify-meow.vercel.app',
       liveLabel: 'Live App',
-      spanClass: 'proj-narrow',
+      githubRepoName: 'Pawtify',
+      spanClass: 'proj-wide',
       surface: 'white'
     },
     {
-      id: 'pawtube',
-      title: 'PawTube',
-      category: 'Media Player',
+      id: 'pawdownloader',
+      index: '04',
+      title: 'PawDownloader',
+      category: 'Android & Bots',
       description:
-        'Lightweight, distraction-free Android video player focused on direct playback without feed clutter.',
-      tags: ['Android', 'Video', 'Streaming'],
-      repoUrl: 'https://github.com/pawjects/PawTube',
+        'Integrated Telegram bot inside PawGram for downloading posts and reels. No standalone repo.',
+      overview:
+        'Companion Telegram bot integrated directly into PawGram workflows for fetching Instagram and PawGram posts and reels. Distributed as part of the PawGram experience rather than a standalone public repository.',
+      tags: ['Telegram Bot', 'Companion'],
+      specs: [
+        { label: 'Integration', value: 'Built directly into PawGram workflows' },
+        { label: 'Purpose', value: 'Download Instagram and PawGram posts and reels' },
+        { label: 'Repository', value: 'No standalone repository' },
+        { label: 'Bot handle', value: '@PawDownloaderRobot' }
+      ],
+      handleLabel: 'Bot: @PawDownloaderRobot',
       spanClass: 'proj-narrow',
       surface: 'paper'
     },
     {
-      id: 'pawide',
-      title: 'PawIDE',
-      category: 'In-Browser Sandbox',
+      id: 'pawtube',
+      index: '05',
+      title: 'PawTube',
+      category: 'Web & PWA',
       description:
-        'Client-side HTML, CSS, and JavaScript editor and live preview sandbox running directly in the browser.',
-      tags: ['HTML', 'CSS', 'JavaScript'],
-      repoUrl: 'https://github.com/pawjects/PawIDE',
-      liveUrl: 'https://pawjects.github.io/PawIDE/',
-      liveLabel: 'Open IDE',
-      spanClass: 'proj-wide',
+        'Web app in the Pawjects ecosystem.',
+      overview:
+        'Web application published as part of the Pawjects open-source ecosystem and hosted at pawtube-meow.vercel.app.',
+      tags: ['Web App', 'Pawjects'],
+      specs: [
+        { label: 'Category', value: 'Web & PWA' },
+        { label: 'Ecosystem', value: 'Pawjects' },
+        { label: 'Live URL', value: 'pawtube-meow.vercel.app' }
+      ],
+      liveUrl: 'https://pawtube-meow.vercel.app',
+      liveLabel: 'Live App',
+      githubRepoName: 'PawTube',
+      spanClass: 'proj-half',
       surface: 'white'
+    },
+    {
+      id: 'pawide',
+      index: '06',
+      title: 'PawIDE',
+      category: 'Web & PWA',
+      description:
+        'Web IDE in the Pawjects ecosystem.',
+      overview:
+        'Browser-based Web IDE project in the Pawjects ecosystem, deployed at pawide-meow.vercel.app.',
+      tags: ['Web IDE', 'Pawjects'],
+      specs: [
+        { label: 'Category', value: 'Web & PWA' },
+        { label: 'Ecosystem', value: 'Pawjects' },
+        { label: 'Live URL', value: 'pawide-meow.vercel.app' }
+      ],
+      liveUrl: 'https://pawide-meow.vercel.app',
+      liveLabel: 'Open IDE',
+      githubRepoName: 'PawIDE',
+      spanClass: 'proj-half',
+      surface: 'paper'
     }
   ] as ProjectItem[],
   connectLinks: [
@@ -160,6 +273,13 @@ export const PORTFOLIO_DATA = {
       variant: 'white'
     },
     {
+      id: 'google-dev',
+      name: 'Google Dev',
+      detail: 'me.developers.google.com/u/skye',
+      url: 'https://me.developers.google.com/u/skye',
+      variant: 'white'
+    },
+    {
       id: 'portfolio',
       name: 'Portfolio',
       detail: 'skye.is-a.dev',
@@ -197,7 +317,7 @@ export const PORTFOLIO_DATA = {
   ] as ConnectLink[],
   footer: {
     heading: 'Links & Contact',
-    note: 'Direct messages on Telegram or email are the fastest way to reach me regarding remote work, Android engineering, or open-source projects.',
-    copyright: '© 2026 Biswanath Das (Sky) · skye.is-a.dev'
+    note: 'Email or Telegram is the fastest way to reach me.',
+    copyright: '© 2026 Biswanath Das · skye.is-a.dev'
   }
 };

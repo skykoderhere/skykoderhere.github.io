@@ -1,6 +1,6 @@
 /**
- * Standalone 3-Zone Top Bar
- * [Brand wordmark] — [4 single-line links] — [1 primary action]
+ * Sticky 3-Zone Top Bar with Embedded Scroll Progress Ruler & Mobile Dropdown Menu
+ * [Brand wordmark] — [5 single-line links] — [1 primary action + compact mobile menu toggle]
  */
 
 import { PORTFOLIO_DATA } from '../../data/portfolioData.js';
@@ -21,16 +21,41 @@ export function renderNavbar(): HTMLElement {
             <a href="#connect" class="site-nav-link">Connect</a>
         </nav>
 
-        <a
-            href="${PORTFOLIO_DATA.profile.telegramUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nb-button nb-button-yellow nb-button-sm"
-        >
-            <span>Telegram</span>
-            <span aria-hidden="true">↗</span>
-        </a>
+        <div class="header-actions">
+            <a
+                href="${PORTFOLIO_DATA.profile.telegramUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nb-button nb-button-yellow nb-button-sm"
+            >
+                <span>Telegram</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+
+            <button
+                type="button"
+                class="nb-button nb-button-white nb-button-sm mobile-menu-btn"
+                id="mobile-menu-btn"
+                aria-expanded="false"
+                aria-controls="mobile-menu-panel"
+                aria-label="Open navigation menu"
+            >
+                <span class="mobile-menu-btn-label">Menu</span>
+            </button>
+        </div>
+
+        <div class="scroll-ruler" aria-hidden="true">
+            <div class="scroll-ruler-fill" id="scroll-ruler-fill"></div>
+        </div>
     </div>
+
+    <nav class="mobile-menu-panel" id="mobile-menu-panel" aria-label="Mobile navigation" hidden>
+        <a href="#contributions" class="mobile-menu-link" data-mobile-nav>Activity</a>
+        <a href="#stack" class="mobile-menu-link" data-mobile-nav>Stack</a>
+        <a href="#projects" class="mobile-menu-link" data-mobile-nav>Projects</a>
+        <a href="#pawjects" class="mobile-menu-link" data-mobile-nav>Pawjects</a>
+        <a href="#connect" class="mobile-menu-link" data-mobile-nav>Connect</a>
+    </nav>
   `;
 
   return header;

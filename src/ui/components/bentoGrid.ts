@@ -1,10 +1,53 @@
 /**
- * Hand-Crafted Neo-Brutalist Bento Grid Portfolio
- * Asymmetric 4-column CSS Bento Grid — zero floating pills, zero AI-slop copy, 100% real repo data.
+ * Refined Neo-Brutalist Bento Grid Portfolio
+ * Color-blocked 4-column asymmetric layout with live personal + Pawjects org stats,
+ * clickable project cards opening a full detail modal, curated playlist controls,
+ * tabbed stack workbench, and footer back-to-top button.
  */
 
 import { PORTFOLIO_DATA } from '../../data/portfolioData.js';
 import type { ConnectLink, ProjectItem, StackGroup } from '../../types.js';
+
+function renderStackTabs(groups: StackGroup[]): string {
+  const totalItems = groups.reduce((sum, group) => sum + group.items.length, 0);
+
+  const allTab = `
+    <button
+        type="button"
+        class="stack-tab is-active"
+        role="tab"
+        id="stack-tab-all"
+        aria-selected="true"
+        aria-controls="stack-panel-grid"
+        data-stack-tab="all"
+    >
+        <span>All</span>
+        <span class="stack-tab-count">(${totalItems})</span>
+    </button>
+  `;
+
+  const groupTabs = groups
+    .map(
+      (group) => `
+        <button
+            type="button"
+            class="stack-tab"
+            role="tab"
+            id="stack-tab-${group.id}"
+            aria-selected="false"
+            aria-controls="stack-panel-grid"
+            data-stack-tab="${group.id}"
+            tabindex="-1"
+        >
+            <span>${group.shortLabel}</span>
+            <span class="stack-tab-count">(${group.items.length})</span>
+        </button>
+      `
+    )
+    .join('');
+
+  return allTab + groupTabs;
+}
 
 function renderStackGroup(group: StackGroup): string {
   const tagsHtml = group.items
@@ -12,7 +55,7 @@ function renderStackGroup(group: StackGroup): string {
     .join('');
 
   return `
-    <div class="stack-group">
+    <div class="stack-group" data-stack-group="${group.id}">
         <h3 class="stack-group-title">${group.label}</h3>
         <div class="stack-matrix">${tagsHtml}</div>
     </div>
@@ -37,25 +80,46 @@ function renderProjectBlock(project: ProjectItem): string {
       `
       : '';
 
+  const repoLinkHtml = project.repoUrl
+    ? `
+        <a
+            href="${project.repoUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nb-button nb-button-dark nb-button-sm"
+        >
+            <span>${project.repoLabel ?? 'Repository'}</span>
+            <span aria-hidden="true">↗</span>
+        </a>
+      `
+    : '';
+
+  const handleHtml = project.handleLabel
+    ? `<span class="project-handle-text">${project.handleLabel}</span>`
+    : '';
+
   return `
-    <article class="project-cell ${project.spanClass} cell-${project.surface}">
+    <article class="project-cell is-clickable ${project.spanClass} cell-${project.surface}" data-project-id="${project.id}">
         <div class="project-cell-top">
-            <p class="project-meta">${project.category} · ${stackLine}</p>
+            <div class="project-meta-row">
+                <p class="project-meta"><span class="project-idx">${project.index}</span> · ${project.category} · ${stackLine}</p>
+                <button
+                    type="button"
+                    class="project-detail-trigger"
+                    data-open-project="${project.id}"
+                    aria-label="Open details for ${project.title}"
+                >
+                    Details +
+                </button>
+            </div>
             <h3 class="project-title">${project.title}</h3>
             <p class="project-desc">${project.description}</p>
         </div>
 
         <div class="project-actions">
             ${liveLinkHtml}
-            <a
-                href="${project.repoUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="nb-button nb-button-dark nb-button-sm"
-            >
-                <span>Repository</span>
-                <span aria-hidden="true">↗</span>
-            </a>
+            ${repoLinkHtml}
+            ${handleHtml}
         </div>
     </article>
   `;
@@ -86,16 +150,20 @@ export function renderBentoPortfolio(): HTMLElement {
 
   const {
     profile,
-    nowPlaying,
+    playlist,
     pawjects,
     stackGroups,
     projects,
     connectLinks,
     footer,
     githubUsername,
+    githubOrgName,
     contributionSnake
   } = PORTFOLIO_DATA;
 
+  const firstTrack = playlist[0];
+  const totalStackItems = stackGroups.reduce((sum, group) => sum + group.items.length, 0);
+  const stackTabsHtml = renderStackTabs(stackGroups);
   const stackHtml = stackGroups.map((group) => renderStackGroup(group)).join('');
   const projectsHtml = projects.map((project) => renderProjectBlock(project)).join('');
   const connectHtml = connectLinks.map((link) => renderConnectButton(link)).join('');
@@ -106,7 +174,7 @@ export function renderBentoPortfolio(): HTMLElement {
         <section class="bento-card card-white span-2 row-span-2 intro-card" aria-label="Introduction">
             <div class="intro-top">
                 <div class="intro-identity">
-                    <div class="intro-avatar-frame">
+                    <div class="intro-avatar-frame" data-fallback="BD">
                         <img
                             src="${profile.avatar}"
                             alt="${profile.fullName} (${profile.alias})"
@@ -123,10 +191,7 @@ export function renderBentoPortfolio(): HTMLElement {
                     </div>
                 </div>
 
-                <div class="intro-status-line">
-                    <span class="intro-status-key">Status:</span>
-                    <span>${profile.availability}</span>
-                </div>
+                <p class="intro-status-line">${profile.availability}</p>
 
                 <p class="intro-summary">${profile.summary}</p>
             </div>
@@ -155,17 +220,21 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
         </section>
 
-        <!-- 2. NOW PLAYING TILE (md:col-span-2) -->
-        <section class="bento-card card-blue span-2 tablet-span-1 now-playing-card" aria-label="Now Playing">
+        <!-- 2. NOW PLAYING PLAYLIST TILE (md:col-span-2) -->
+        <section class="bento-card card-blue span-2 tablet-span-1 now-playing-card" aria-label="Now Playing Playlist">
             <div class="card-header-line">
-                <span class="mono-kicker kicker-light">Now playing · Spotify</span>
-                <button type="button" class="np-toggle-btn" id="np-play-btn" aria-pressed="true">Pause</button>
+                <span class="mono-kicker kicker-light">Playlist · <span id="np-track-index">01 / ${String(playlist.length).padStart(2, '0')}</span></span>
+                <div class="np-controls">
+                    <button type="button" class="np-skip-btn" id="np-prev-btn" aria-label="Previous track">‹</button>
+                    <button type="button" class="np-toggle-btn" id="np-play-btn" aria-pressed="true">Pause</button>
+                    <button type="button" class="np-skip-btn" id="np-next-btn" aria-label="Next track">›</button>
+                </div>
             </div>
 
             <div class="np-body">
                 <div class="np-track-meta">
-                    <h2 class="np-title">${nowPlaying.track}</h2>
-                    <p class="np-artist">${nowPlaying.artist}</p>
+                    <h2 class="np-title" id="np-track-title">${firstTrack.track}</h2>
+                    <p class="np-artist" id="np-track-artist">${firstTrack.artist}</p>
                 </div>
 
                 <div class="np-eq is-playing" id="np-equalizer" aria-hidden="true">
@@ -179,7 +248,17 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
 
             <div class="np-progress-wrap">
-                <div class="np-progress-rail" id="np-progress-track" role="presentation" title="Click to seek">
+                <div
+                    class="np-progress-rail"
+                    id="np-progress-track"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Track playback position"
+                    aria-valuemin="0"
+                    aria-valuemax="${firstTrack.durationSeconds}"
+                    aria-valuenow="${firstTrack.initialElapsedSeconds ?? 0}"
+                    title="Click or use arrow keys to seek"
+                >
                     <div class="np-progress-bar" id="np-progress-fill"></div>
                 </div>
                 <div class="np-clock-row">
@@ -189,7 +268,7 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
         </section>
 
-        <!-- 3. LIVE GITHUB ACTIVITY TILE (md:col-span-2, Matte Charcoal #141414) -->
+        <!-- 3. LIVE GITHUB & PAWJECTS ACTIVITY TILE (md:col-span-2, Matte Charcoal #141414) -->
         <section class="bento-card card-charcoal span-2 tablet-span-1 github-card" aria-label="Live GitHub Activity">
             <div class="card-header-line">
                 <div class="gh-title-cluster">
@@ -197,19 +276,23 @@ export function renderBentoPortfolio(): HTMLElement {
                     <span class="gh-username">@${githubUsername}</span>
                 </div>
                 <div class="gh-controls">
-                    <span class="gh-status-text" id="gh-api-status" data-state="loading">Fetching</span>
+                    <span class="gh-status-text" id="gh-api-status" data-state="loading" aria-live="polite">Fetching</span>
                     <button type="button" class="gh-refresh-btn" id="gh-refresh-btn" aria-label="Refresh GitHub activity">Refresh</button>
                 </div>
             </div>
 
-            <div class="gh-metrics-grid">
+            <div class="gh-metrics-grid gh-metrics-3">
                 <div class="gh-metric-cell">
                     <span class="gh-metric-val" id="gh-repos-val">—</span>
-                    <span class="gh-metric-label">Public repositories</span>
+                    <span class="gh-metric-label">My repos</span>
                 </div>
                 <div class="gh-metric-cell">
                     <span class="gh-metric-val" id="gh-followers-val">—</span>
                     <span class="gh-metric-label">Followers</span>
+                </div>
+                <div class="gh-metric-cell">
+                    <span class="gh-metric-val gh-metric-lime" id="gh-org-repos-val">—</span>
+                    <span class="gh-metric-label">Pawjects repos</span>
                 </div>
             </div>
 
@@ -221,9 +304,9 @@ export function renderBentoPortfolio(): HTMLElement {
                 id="gh-latest-repo-link"
             >
                 <div class="gh-latest-copy">
-                    <span class="gh-latest-label">Latest pushed repository</span>
-                    <span class="gh-latest-name" id="gh-latest-repo-name">Querying api.github.com…</span>
-                    <span class="gh-latest-meta" id="gh-latest-repo-meta">Fetching public push timestamp</span>
+                    <span class="gh-latest-label">Latest push</span>
+                    <span class="gh-latest-name" id="gh-latest-repo-name">Loading repository…</span>
+                    <span class="gh-latest-meta" id="gh-latest-repo-meta">Fetching push date</span>
                 </div>
                 <span class="gh-latest-arrow" aria-hidden="true">↗</span>
             </a>
@@ -263,24 +346,28 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
         </section>
 
-        <!-- 5. TECHNICAL STACK TILE (md:col-span-4, Acid Lime #84CC16) -->
+        <!-- 5. TABBED TECHNICAL STACK TILE (md:col-span-4, Acid Lime #84CC16) -->
         <section id="stack" class="bento-card card-lime span-4 stack-card" aria-label="Technical Stack">
             <div class="stack-header">
                 <h2 class="section-heading">Technical Stack</h2>
-                <p class="section-meta">Languages, Android reverse engineering, web tooling, and local environment</p>
+                <span class="stack-count-readout" id="stack-count-readout" aria-live="polite">Showing all ${totalStackItems} items</span>
             </div>
 
-            <div class="stack-groups-grid">
+            <div class="stack-tabbar" role="tablist" aria-label="Filter technical stack">
+                ${stackTabsHtml}
+            </div>
+
+            <div class="stack-groups-grid" id="stack-panel-grid" role="tabpanel" data-mode="all">
                 ${stackHtml}
             </div>
         </section>
 
-        <!-- 5. SELECTED PROJECTS BENTO (md:col-span-4, Asymmetric Divided Architecture) -->
+        <!-- 6. SELECTED PROJECTS BENTO (md:col-span-4, 6 Pawjects Entries + Live Org Strip) -->
         <section id="projects" class="bento-card card-white span-4 projects-card" aria-label="Selected Projects">
             <div class="projects-header-band">
                 <div>
                     <h2 class="section-heading">Selected Projects</h2>
-                    <p class="section-meta">Open-source Android modifications, media clients, and browser utilities</p>
+                    <p class="section-meta">${projects.length} projects · Click any card for specs</p>
                 </div>
                 <a
                     href="${pawjects.orgUrl}"
@@ -298,35 +385,62 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
 
             <div id="pawjects" class="pawjects-band">
-                <div class="pawjects-copy">
-                    <p class="pawjects-kicker">${pawjects.role}</p>
-                    <h3 class="pawjects-title">${pawjects.name}</h3>
-                    <p class="pawjects-desc">${pawjects.description}</p>
+                <div class="pawjects-top-row">
+                    <div class="pawjects-copy">
+                        <p class="pawjects-kicker">${pawjects.role}</p>
+                        <h3 class="pawjects-title">${pawjects.name}</h3>
+                        <p class="pawjects-desc">${pawjects.description}</p>
+                    </div>
+                    <div class="pawjects-actions">
+                        <a
+                            href="${pawjects.hubUrl}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="nb-button nb-button-yellow nb-button-sm"
+                        >
+                            <span>pawjects.github.io</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <a
+                            href="${pawjects.orgUrl}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="nb-button nb-button-white nb-button-sm"
+                        >
+                            <span>GitHub Org</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="pawjects-actions">
+
+                <div class="paw-live-strip" aria-label="Live Pawjects organisation stats">
+                    <div class="paw-live-stat">
+                        <span class="paw-live-val" id="paw-org-repos">—</span>
+                        <span class="paw-live-label">Org repos</span>
+                    </div>
+                    <div class="paw-live-stat">
+                        <span class="paw-live-val" id="paw-org-stars">—</span>
+                        <span class="paw-live-label">Public stars</span>
+                    </div>
+                    <div class="paw-live-stat">
+                        <span class="paw-live-val paw-live-lang" id="paw-org-lang">—</span>
+                        <span class="paw-live-label">Top language</span>
+                    </div>
                     <a
-                        href="${pawjects.hubUrl}"
+                        href="https://github.com/${githubOrgName}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="nb-button nb-button-yellow nb-button-sm"
+                        class="paw-latest-link"
+                        id="paw-latest-repo-link"
                     >
-                        <span>pawjects.github.io</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                    <a
-                        href="${pawjects.orgUrl}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="nb-button nb-button-white nb-button-sm"
-                    >
-                        <span>GitHub Org</span>
-                        <span aria-hidden="true">↗</span>
+                        <span class="paw-live-label">Latest org push</span>
+                        <span class="paw-latest-val" id="paw-latest-repo-text">Loading latest push…</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- 6. FOOTER / CONNECT BAR (md:col-span-4, Signal Yellow #FACC15) -->
+        <!-- 7. FOOTER / CONNECT BAR (md:col-span-4, Signal Yellow #FACC15, 3x4 Balanced Grid) -->
         <section id="connect" class="bento-card card-yellow span-4 connect-card" aria-label="Links and Contact">
             <div class="connect-header">
                 <div>
@@ -350,6 +464,16 @@ export function renderBentoPortfolio(): HTMLElement {
         </section>
     </div>
   `;
+
+  // Graceful fallback if avatar fails to load
+  const avatarImg = main.querySelector<HTMLImageElement>('.intro-avatar-img');
+  const avatarFrame = main.querySelector<HTMLElement>('.intro-avatar-frame');
+  if (avatarImg && avatarFrame) {
+    avatarImg.addEventListener('error', () => {
+      avatarFrame.classList.add('is-fallback');
+      avatarImg.style.display = 'none';
+    });
+  }
 
   return main;
 }

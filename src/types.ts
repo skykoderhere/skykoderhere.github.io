@@ -2,21 +2,41 @@
  * skye | Portfolio Type Definitions
  */
 
+export interface ProjectSpec {
+  label: string;
+  value: string;
+}
+
 export interface ProjectItem {
   id: string;
+  index: string;
   title: string;
   category: string;
   description: string;
+  overview: string;
   tags: string[];
-  repoUrl: string;
+  specs: ProjectSpec[];
+  repoUrl?: string;
+  repoLabel?: string;
+  githubRepoName?: string;
   liveUrl?: string;
   liveLabel?: string;
-  spanClass: 'proj-wide' | 'proj-narrow';
+  handleLabel?: string;
+  spanClass: 'proj-wide' | 'proj-narrow' | 'proj-half';
   surface: 'yellow' | 'white' | 'paper';
 }
 
+export interface TrackItem {
+  track: string;
+  artist: string;
+  durationSeconds: number;
+  initialElapsedSeconds?: number;
+}
+
 export interface StackGroup {
+  id: string;
   label: string;
+  shortLabel: string;
   items: string[];
 }
 
@@ -35,12 +55,21 @@ export interface GitHubUserResponse {
   updated_at?: string;
 }
 
+export interface GitHubOrgResponse {
+  public_repos?: number;
+  description?: string | null;
+  html_url?: string;
+}
+
 export interface GitHubRepoResponse {
   name: string;
   html_url: string;
   pushed_at: string;
   language: string | null;
   description: string | null;
+  stargazers_count?: number;
+  forks_count?: number;
+  fork?: boolean;
 }
 
 export interface ContributionSnakeConfig {
@@ -48,5 +77,3 @@ export interface ContributionSnakeConfig {
   aspectWidth: number;
   aspectHeight: number;
 }
-
-
