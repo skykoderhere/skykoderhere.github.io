@@ -1,5 +1,5 @@
 /**
- * Live GitHub REST API Client, Now Playing Widget, Contribution Snake & Avatar Fallback Controller
+ * Live GitHub REST API Client & Now Playing Widget Controller
  * Endpoints:
  *  - https://api.github.com/users/skykoderhere
  *  - https://api.github.com/users/skykoderhere/repos?sort=pushed&per_page=1
@@ -11,18 +11,24 @@ import type { GitHubRepoResponse, GitHubUserResponse } from './types.js';
 
 function formatPushDate(isoDate: string): string {
   const ts = Date.parse(isoDate);
-  if (Number.isNaN(ts)) return '';
+  if (Number.isNaN(ts)) return 'Date unavailable';
+
+  const formattedDate = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  }).format(new Date(ts));
 
   const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-  if (diffSec < 60) return 'just now';
+  if (diffSec < 60) return `${formattedDate} · just now`;
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffMin < 60) return `${formattedDate} · ${diffMin}m ago`;
   const diffHr = Math.floor(diffMin / 60);
-  if (diffHr < 24) return `${diffHr}h ago`;
+  if (diffHr < 24) return `${formattedDate} · ${diffHr}h ago`;
   const diffDays = Math.floor(diffHr / 24);
-  if (diffDays < 30) return `${diffDays}d ago`;
+  if (diffDays < 30) return `${formattedDate} · ${diffDays}d ago`;
   const diffMonths = Math.floor(diffDays / 30);
-  return `${diffMonths}mo ago`;
+  return `${formattedDate} · ${diffMonths}mo ago`;
 }
 
 function formatClock(seconds: number): string {
@@ -36,24 +42,16 @@ export function initGitHubTelemetry(): void {
   const reposVal = document.getElementById('gh-repos-val');
   const followersVal = document.getElementById('gh-followers-val');
   const statusEl = document.getElementById('gh-api-status');
-  const liveDot = document.getElementById('gh-live-dot');
   const latestRepoLink = document.getElementById('gh-latest-repo-link') as HTMLAnchorElement | null;
   const latestRepoName = document.getElementById('gh-latest-repo-name');
   const latestRepoMeta = document.getElementById('gh-latest-repo-meta');
   const refreshBtn = document.getElementById('gh-refresh-btn') as HTMLButtonElement | null;
 
-  function setStatus(label: string, state: 'loading' | 'live' | 'offline'): void {
-    if (statusEl) {
-      statusEl.textContent = label;
-      statusEl.dataset.state = state;
-    }
-    if (liveDot) {
-      liveDot.dataset.state = state;
-    }
-  }
-
   async function fetchGitHubData(): Promise<void> {
-    setStatus('FETCHING', 'loading');
+    if (statusEl) {
+      statusEl.textContent = 'Fetching';
+      statusEl.dataset.state = 'loading';
+    }
     if (refreshBtn) refreshBtn.disabled = true;
 
     try {
@@ -89,28 +87,35 @@ export function initGitHubTelemetry(): void {
       if (latestRepo && latestRepoName && latestRepoMeta && latestRepoLink) {
         latestRepoLink.href = latestRepo.html_url;
         latestRepoName.textContent = latestRepo.name;
-        const rel = formatPushDate(latestRepo.pushed_at);
-        const parts = [latestRepo.language, rel].filter(Boolean);
-        latestRepoMeta.textContent = parts.length > 0 ? `· ${parts.join(' · ')}` : '';
+        const lang = latestRepo.language ? `${latestRepo.language} · ` : '';
+        latestRepoMeta.textContent = `${lang}Pushed ${formatPushDate(latestRepo.pushed_at)}`;
       } else if (latestRepoName && latestRepoMeta && latestRepoLink) {
         latestRepoLink.href = `https://github.com/${username}`;
-        latestRepoName.textContent = username;
-        latestRepoMeta.textContent = '';
+        latestRepoName.textContent = `${username}`;
+        latestRepoMeta.textContent = 'No public repository push timestamp returned.';
       }
 
-      setStatus('LIVE', 'live');
+      if (statusEl) {
+        statusEl.textContent = 'Live';
+        statusEl.dataset.state = 'live';
+      }
     } catch (err) {
       const rateLimited = err instanceof Error && err.message === 'rate-limited';
       if (reposVal) reposVal.textContent = '—';
       if (followersVal) followersVal.textContent = '—';
       if (latestRepoLink) latestRepoLink.href = `https://github.com/${username}`;
       if (latestRepoName) {
-        latestRepoName.textContent = rateLimited ? 'rate limit reached' : `github.com/${username}`;
+        latestRepoName.textContent = rateLimited
+          ? 'GitHub API rate limit reached'
+          : 'GitHub API unreachable';
       }
       if (latestRepoMeta) {
-        latestRepoMeta.textContent = '';
+        latestRepoMeta.textContent = `Open github.com/${username} directly or retry shortly.`;
       }
-      setStatus(rateLimited ? 'LIMITED' : 'OFFLINE', 'offline');
+      if (statusEl) {
+        statusEl.textContent = rateLimited ? 'Rate-limited' : 'Offline';
+        statusEl.dataset.state = 'offline';
+      }
     } finally {
       if (refreshBtn) refreshBtn.disabled = false;
     }
@@ -127,7 +132,6 @@ export function initGitHubTelemetry(): void {
 export function initNowPlayingWidget(): void {
   const playBtn = document.getElementById('np-play-btn');
   const eqWrap = document.getElementById('np-equalizer');
-  const liveDot = document.getElementById('np-live-dot');
   const progressFill = document.getElementById('np-progress-fill');
   const elapsedEl = document.getElementById('np-elapsed');
   const totalEl = document.getElementById('np-total');
@@ -144,13 +148,10 @@ export function initNowPlayingWidget(): void {
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (elapsedEl) elapsedEl.textContent = formatClock(elapsed);
     if (playBtn) {
-      playBtn.textContent = isPlaying ? 'PAUSE' : 'PLAY';
+      playBtn.textContent = isPlaying ? 'Pause' : 'Play';
       playBtn.setAttribute('aria-pressed', String(isPlaying));
     }
     eqWrap?.classList.toggle('is-playing', isPlaying);
-    if (liveDot) {
-      liveDot.dataset.state = isPlaying ? 'live' : 'paused';
-    }
   }
 
   playBtn?.addEventListener('click', () => {
@@ -183,20 +184,6 @@ export function initContributionSnake(): void {
   const fallbackEl = document.getElementById('snake-fallback');
   const retryBtn = document.getElementById('snake-retry-btn') as HTMLButtonElement | null;
 
-  // Resilient monogram fallback if avatar image fails to load
-  const avatarImg = document.getElementById('hero-avatar-img') as HTMLImageElement | null;
-  const avatarFallback = document.getElementById('hero-avatar-fallback');
-  if (avatarImg && avatarFallback) {
-    const showMonogram = (): void => {
-      avatarImg.hidden = true;
-      avatarFallback.hidden = false;
-    };
-    avatarImg.addEventListener('error', showMonogram);
-    if (avatarImg.complete && avatarImg.naturalWidth === 0) {
-      showMonogram();
-    }
-  }
-
   if (!stage || !img) return;
 
   function setVisualState(state: 'ready' | 'error'): void {
@@ -225,3 +212,6 @@ export function initContributionSnake(): void {
     img.src = `${darkSvgUrl}?t=${Date.now()}`;
   });
 }
+
+
+

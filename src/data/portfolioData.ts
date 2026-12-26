@@ -1,6 +1,6 @@
 /**
  * skye | Strictly Extracted Repository Data
- * Preserves every exact project, stat endpoint, and link.
+ * Zero invented metrics, zero hype copy, zero placeholder links.
  */
 
 import type {
@@ -22,12 +22,11 @@ export const PORTFOLIO_DATA = {
     fullName: 'Biswanath Das',
     alias: 'Sky',
     handle: '@skykoderhere',
-    monogram: 'BD // SKYE',
     location: 'West Bengal, India',
-    availability: 'OPEN TO REMOTE WORK',
+    availability: 'Available for remote development and collaborations',
     role: 'Founder & Lead Developer at Pawjects',
     summary:
-      '19-year-old developer building Android app modifications, lightweight web applications, PWAs, and Telegram automation bots under the Pawjects organisation.',
+      '19-year-old developer working on Android app modifications, lightweight web applications, PWAs, and Telegram automation bots. I maintain open-source tools and media clients under the Pawjects organisation.',
     motto: 'Code hard. Live slow.',
     avatar: 'assets/avatar.png',
     telegramUrl: 'https://t.me/skykoderhere',
@@ -42,8 +41,8 @@ export const PORTFOLIO_DATA = {
     initialElapsedSeconds: 98
   },
   pawjects: {
-    name: 'PAWJECTS ORGANISATION',
-    role: 'FOUNDER & LEAD DEV',
+    name: 'Pawjects Organisation',
+    role: 'Founder & Lead Developer',
     description:
       'Open-source group hosting my Android mods, media players, and browser-based developer tools.',
     hubUrl: 'https://pawjects.github.io/',
@@ -51,19 +50,19 @@ export const PORTFOLIO_DATA = {
   },
   stackGroups: [
     {
-      label: 'LANGUAGES',
+      label: 'Languages',
       items: ['Java', 'Kotlin', 'JavaScript', 'Python', 'HTML', 'CSS']
     },
     {
-      label: 'ANDROID / RE',
+      label: 'Android & Reverse Engineering',
       items: ['Android SDK', 'Smali', 'Material You']
     },
     {
-      label: 'WEB & BOTS',
+      label: 'Web, Backend & Bots',
       items: ['Node.js', 'Express', 'Firebase', 'PWA', 'Telegram API']
     },
     {
-      label: 'ENV',
+      label: 'Environment & Tooling',
       items: ['Linux', 'Termux', 'Git']
     }
   ] as StackGroup[],
@@ -71,42 +70,50 @@ export const PORTFOLIO_DATA = {
     {
       id: 'pawgram',
       title: 'PawGram',
-      category: 'ANDROID MOD',
+      category: 'Android Mod',
       description:
         'Modified Instagram client for Android adding iOS emoji rendering, cleaner typography overrides, and Material You theming.',
       tags: ['Android', 'Smali', 'Material You'],
-      repoUrl: 'https://github.com/pawjects/PawGram'
+      repoUrl: 'https://github.com/pawjects/PawGram',
+      spanClass: 'proj-wide',
+      surface: 'yellow'
     },
     {
       id: 'pawtify',
       title: 'Pawtify',
-      category: 'WEB AUDIO CLIENT',
+      category: 'Web Audio Client',
       description:
         'Browser music player backed by PipedAPI with a dark Spotify-style playback interface.',
       tags: ['JavaScript', 'PipedAPI', 'Web App'],
       repoUrl: 'https://github.com/pawjects/Pawtify',
       liveUrl: 'https://pawtify-meow.vercel.app',
-      liveLabel: 'Live App'
+      liveLabel: 'Live App',
+      spanClass: 'proj-narrow',
+      surface: 'white'
     },
     {
       id: 'pawtube',
       title: 'PawTube',
-      category: 'MEDIA PLAYER',
+      category: 'Media Player',
       description:
         'Lightweight, distraction-free Android video player focused on direct playback without feed clutter.',
       tags: ['Android', 'Video', 'Streaming'],
-      repoUrl: 'https://github.com/pawjects/PawTube'
+      repoUrl: 'https://github.com/pawjects/PawTube',
+      spanClass: 'proj-narrow',
+      surface: 'paper'
     },
     {
       id: 'pawide',
       title: 'PawIDE',
-      category: 'IN-BROWSER SANDBOX',
+      category: 'In-Browser Sandbox',
       description:
         'Client-side HTML, CSS, and JavaScript editor and live preview sandbox running directly in the browser.',
       tags: ['HTML', 'CSS', 'JavaScript'],
       repoUrl: 'https://github.com/pawjects/PawIDE',
       liveUrl: 'https://pawjects.github.io/PawIDE/',
-      liveLabel: 'Open IDE'
+      liveLabel: 'Open IDE',
+      spanClass: 'proj-wide',
+      surface: 'white'
     }
   ] as ProjectItem[],
   connectLinks: [
@@ -114,71 +121,82 @@ export const PORTFOLIO_DATA = {
       id: 'github',
       name: 'GitHub',
       detail: 'github.com/skykoderhere',
-      url: 'https://github.com/skykoderhere'
+      url: 'https://github.com/skykoderhere',
+      variant: 'dark'
     },
     {
       id: 'telegram',
       name: 'Telegram',
       detail: 't.me/skykoderhere',
-      url: 'https://t.me/skykoderhere'
+      url: 'https://t.me/skykoderhere',
+      variant: 'blue'
     },
     {
       id: 'linkedin',
       name: 'LinkedIn',
       detail: 'linkedin.com/in/skykoderhere',
-      url: 'https://linkedin.com/in/skykoderhere'
+      url: 'https://linkedin.com/in/skykoderhere',
+      variant: 'white'
     },
     {
       id: 'email',
       name: 'Email',
       detail: 'skykoderhere@gmail.com',
-      url: 'mailto:skykoderhere@gmail.com'
+      url: 'mailto:skykoderhere@gmail.com',
+      variant: 'yellow'
     },
     {
       id: 'pawjects-org',
       name: 'Pawjects Org',
       detail: 'github.com/pawjects',
-      url: 'https://github.com/pawjects'
+      url: 'https://github.com/pawjects',
+      variant: 'white'
     },
     {
       id: 'pawjects-hub',
       name: 'Pawjects Hub',
       detail: 'pawjects.github.io',
-      url: 'https://pawjects.github.io/'
+      url: 'https://pawjects.github.io/',
+      variant: 'white'
     },
     {
       id: 'portfolio',
       name: 'Portfolio',
       detail: 'skye.is-a.dev',
-      url: 'https://skye.is-a.dev'
+      url: 'https://skye.is-a.dev',
+      variant: 'white'
     },
     {
       id: 'twitter',
       name: 'Twitter / X',
       detail: 'x.com/skykoderhere',
-      url: 'https://x.com/skykoderhere'
+      url: 'https://x.com/skykoderhere',
+      variant: 'white'
     },
     {
       id: 'instagram',
       name: 'Instagram',
       detail: 'instagram.com/skykoderhere',
-      url: 'https://www.instagram.com/skykoderhere'
+      url: 'https://www.instagram.com/skykoderhere',
+      variant: 'white'
     },
     {
       id: 'linktree',
       name: 'Linktree',
       detail: 'linktr.ee/skykoderhere',
-      url: 'https://linktr.ee/skykoderhere'
+      url: 'https://linktr.ee/skykoderhere',
+      variant: 'white'
     },
     {
       id: 'buymeacoffee',
       name: 'Buy Me a Coffee',
       detail: 'buymeacoffee.com/skykoderhere',
-      url: 'https://buymeacoffee.com/skykoderhere'
+      url: 'https://buymeacoffee.com/skykoderhere',
+      variant: 'white'
     }
   ] as ConnectLink[],
   footer: {
-    heading: 'CONTACT & INDEX',
+    heading: 'Links & Contact',
     note: 'Direct messages on Telegram or email are the fastest way to reach me regarding remote work, Android engineering, or open-source projects.',
     copyright: '© 2026 Biswanath Das (Sky) · skye.is-a.dev'
   }
