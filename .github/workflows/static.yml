@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -30,32 +27,56 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Install Dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci || npm install
-          elif [ -f yarn.lock ]; then
-            npx yarn install --frozen-lockfile || npm install
-          elif [ -f bun.lock ] || [ -f bun.lockb ]; then
-            npx bun install || npm install
+            npm ci
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
 
       - name: Build TypeScript Project
         run: npm run build
 
-      - name: Clean Node Modules for Pages Artifact
-        run: rm -rf node_modules
+      - name: Stage Static Site Output
+        run: |
+          rm -rf ./_site
+          mkdir -p ./_site
+          cp index.html ./_site/
+          cp CNAME ./_site/
+          touch ./_site/.nojekyll
+          cp -r assets ./_site/
+          cp -r dist ./_site/
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Verify Pages Output Directory
+        run: |
+          test -d ./_site
+          test -n "$(find ./_site -type f -print -quit)"
+          test -s ./_site/index.html
+          test -s ./_site/CNAME
+          test "$(tr -d '[:space:]' < ./_site/CNAME)" = "skye.is-a.dev"
+          test -s ./_site/dist/main.js
+          test -s ./_site/assets/avatar.png
+          ls -la ./_site ./_site/dist ./_site/assets
 
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          name: github-pages
+          path: ./_site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages
