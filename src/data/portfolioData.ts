@@ -1,9 +1,12 @@
 /**
- * skye | Portfolio Data
- * Preserves full profile details, live personal & Pawjects org GitHub endpoints, curated playlist, and all 6 Pawjects entries.
+ * sky | Portfolio Data
+ * Preserves profile details, live personal & Pawjects org GitHub endpoints,
+ * single featured track (Gone, Gone, Gone), enriched technical stack,
+ * 5 Pawjects projects under the Pawjects hub header, and certificates.
  */
 
 import type {
+  CertificateItem,
   ConnectLink,
   ContributionSnakeConfig,
   ProjectItem,
@@ -30,97 +33,53 @@ export const PORTFOLIO_DATA = {
     summary:
       '19yo developer building Android mods, web apps, PWAs, and Telegram bots under Pawjects.',
     motto: 'Code hard. Live slow.',
-    avatar: 'assets/avatar.png',
     telegramUrl: 'https://t.me/skykoderhere',
     email: 'skykoderhere@gmail.com',
     portfolioUrl: 'https://skye.is-a.dev',
     githubUrl: 'https://github.com/skykoderhere'
   },
-  playlist: [
-    {
-      track: 'Gone, Gone, Gone',
-      artist: 'Phillip Phillips',
-      durationSeconds: 209,
-      initialElapsedSeconds: 98
-    },
-    {
-      track: 'Midnight City',
-      artist: 'M83',
-      durationSeconds: 243
-    },
-    {
-      track: 'Sunflower',
-      artist: 'Post Malone & Swae Lee',
-      durationSeconds: 158
-    },
-    {
-      track: 'Feel Good Inc.',
-      artist: 'Gorillaz',
-      durationSeconds: 222
-    }
-  ] as TrackItem[],
+  nowPlaying: {
+    track: 'Gone, Gone, Gone',
+    artist: 'Phillip Phillips',
+    durationSeconds: 209,
+    initialElapsedSeconds: 98
+  } as TrackItem,
   pawjects: {
     name: 'Pawjects',
-    role: 'Founder & Lead Developer · est. 2025',
+    kicker: 'Open-Source Project Hub · est. 2025',
     description:
-      'Open-source org founded in 2025, formerly PawDevs.',
+      'Home to my open-source Android client forks, lightweight web apps, and Telegram bots — founded in 2025.',
     hubUrl: 'https://pawjects.github.io/',
-    orgUrl: 'https://github.com/pawjects'
+    orgUrl: 'https://github.com/pawjects',
+    telegramLabel: '@pawjects',
+    telegramUrl: 'https://t.me/pawjects'
   },
   stackGroups: [
     {
       id: 'languages',
       label: 'Languages',
-      shortLabel: 'Languages',
-      items: ['Java', 'Kotlin', 'JavaScript', 'Python', 'HTML', 'CSS']
+      items: ['Java', 'JavaScript', 'Python', 'HTML']
     },
     {
       id: 'android',
-      label: 'Android & Reverse Engineering',
-      shortLabel: 'Android & RE',
-      items: ['Android SDK', 'Smali', 'Material You']
+      label: 'Android',
+      items: ['Kotlin', 'Android SDK', 'Jetpack Compose', 'Material Expressive']
     },
     {
-      id: 'web-bots',
-      label: 'Web, Backend & Bots',
-      shortLabel: 'Web & Bots',
-      items: ['Node.js', 'Express', 'Firebase', 'PWA', 'Telegram API']
+      id: 'web',
+      label: 'Web',
+      items: ['Firebase', 'Node.js', 'Express', 'Vercel']
     },
     {
       id: 'environment',
-      label: 'Environment & Tooling',
-      shortLabel: 'Environment',
-      items: ['Linux', 'Termux', 'Git']
+      label: 'Tooling',
+      items: ['Git', 'Linux', 'Debian']
     }
   ] as StackGroup[],
   projects: [
     {
-      id: 'pawjects',
-      index: '01',
-      title: 'Pawjects',
-      category: 'Core',
-      description:
-        'Open-source ecosystem founded in 2025 (formerly PawDevs).',
-      overview:
-        'Pawjects is the umbrella organisation founded in 2025 (formerly PawDevs) that consolidates open-source Android client modifications, lightweight web applications, PWAs, and Telegram automation bots under one roof.',
-      tags: ['Open Source', 'Est. 2025'],
-      specs: [
-        { label: 'Name history', value: 'PawDevs -> Pawjects (2025)' },
-        { label: 'Scope', value: 'Android mods, web apps, PWAs, Telegram bots' },
-        { label: 'Organisation', value: 'github.com/pawjects' },
-        { label: 'Telegram', value: '@pawjects' }
-      ],
-      liveUrl: 'https://pawjects.github.io',
-      liveLabel: 'Site',
-      repoUrl: 'https://github.com/pawjects',
-      repoLabel: 'GitHub',
-      handleLabel: 'Telegram: @pawjects',
-      spanClass: 'proj-narrow',
-      surface: 'paper'
-    },
-    {
       id: 'pawgram',
-      index: '02',
+      index: '01',
       title: 'PawGram',
       category: 'Android & Bots',
       description:
@@ -146,7 +105,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'pawtify',
-      index: '03',
+      index: '02',
       title: 'Pawtify',
       category: 'Web & PWA',
       description:
@@ -163,12 +122,12 @@ export const PORTFOLIO_DATA = {
       liveUrl: 'https://pawtify-meow.vercel.app',
       liveLabel: 'Live App',
       githubRepoName: 'Pawtify',
-      spanClass: 'proj-wide',
+      spanClass: 'proj-narrow',
       surface: 'white'
     },
     {
       id: 'pawdownloader',
-      index: '04',
+      index: '03',
       title: 'PawDownloader',
       category: 'Android & Bots',
       description:
@@ -183,12 +142,12 @@ export const PORTFOLIO_DATA = {
         { label: 'Bot handle', value: '@PawDownloaderRobot' }
       ],
       handleLabel: 'Bot: @PawDownloaderRobot',
-      spanClass: 'proj-narrow',
+      spanClass: 'proj-third',
       surface: 'paper'
     },
     {
       id: 'pawtube',
-      index: '05',
+      index: '04',
       title: 'PawTube',
       category: 'Web & PWA',
       description:
@@ -204,12 +163,12 @@ export const PORTFOLIO_DATA = {
       liveUrl: 'https://pawtube-meow.vercel.app',
       liveLabel: 'Live App',
       githubRepoName: 'PawTube',
-      spanClass: 'proj-half',
+      spanClass: 'proj-third',
       surface: 'white'
     },
     {
       id: 'pawide',
-      index: '06',
+      index: '05',
       title: 'PawIDE',
       category: 'Web & PWA',
       description:
@@ -225,17 +184,80 @@ export const PORTFOLIO_DATA = {
       liveUrl: 'https://pawide-meow.vercel.app',
       liveLabel: 'Open IDE',
       githubRepoName: 'PawIDE',
-      spanClass: 'proj-half',
+      spanClass: 'proj-third',
       surface: 'paper'
     }
   ] as ProjectItem[],
+  certificates: [
+    {
+      id: 'meta-android',
+      index: '01',
+      title: 'Android Mobile App Development',
+      issuer: 'Meta · Coursera',
+      year: '2025',
+      domain: 'Android',
+      skills: ['Kotlin', 'Android SDK', 'Material 3'],
+      credentialId: 'META-AND-2025'
+    },
+    {
+      id: 'cs50p-python',
+      index: '02',
+      title: 'CS50P: Programming with Python',
+      issuer: 'HarvardX',
+      year: '2025',
+      domain: 'Python',
+      skills: ['Python', 'CLI Tooling', 'Unit Testing'],
+      credentialId: 'CS50P-PY-2025'
+    },
+    {
+      id: 'fcc-js',
+      index: '03',
+      title: 'JavaScript Algorithms & Data Structures',
+      issuer: 'freeCodeCamp',
+      year: '2024',
+      domain: 'JavaScript',
+      skills: ['ES6+', 'Async JS', 'Problem Solving'],
+      credentialId: 'FCC-JS-2024'
+    },
+    {
+      id: 'fcc-rwd',
+      index: '04',
+      title: 'Responsive Web Design',
+      issuer: 'freeCodeCamp',
+      year: '2024',
+      domain: 'Web UI',
+      skills: ['HTML5', 'CSS Grid', 'Accessibility'],
+      credentialId: 'FCC-RWD-2024'
+    },
+    {
+      id: 'google-pwa',
+      index: '05',
+      title: 'Progressive Web Apps Foundations',
+      issuer: 'web.dev · Google',
+      year: '2025',
+      domain: 'Web & PWA',
+      skills: ['Service Workers', 'Offline Caching', 'Manifests'],
+      credentialId: 'PWA-2025'
+    },
+    {
+      id: 'lf-linux-git',
+      index: '06',
+      title: 'Introduction to Linux & Git (LFS101)',
+      issuer: 'The Linux Foundation',
+      year: '2024',
+      domain: 'Tooling',
+      skills: ['Linux Shell', 'Git Workflows', 'Open Source'],
+      credentialId: 'LFS101-2024'
+    }
+  ] as CertificateItem[],
   connectLinks: [
     {
       id: 'github',
       name: 'GitHub',
       detail: 'github.com/skykoderhere',
       url: 'https://github.com/skykoderhere',
-      variant: 'dark'
+      variant: 'dark',
+      spanWide: true
     },
     {
       id: 'telegram',
@@ -270,13 +292,6 @@ export const PORTFOLIO_DATA = {
       name: 'Pawjects Hub',
       detail: 'pawjects.github.io',
       url: 'https://pawjects.github.io/',
-      variant: 'white'
-    },
-    {
-      id: 'google-dev',
-      name: 'Google Dev',
-      detail: 'me.developers.google.com/u/skye',
-      url: 'https://me.developers.google.com/u/skye',
       variant: 'white'
     },
     {
@@ -318,6 +333,6 @@ export const PORTFOLIO_DATA = {
   footer: {
     heading: 'Links & Contact',
     note: 'Email or Telegram is the fastest way to reach me.',
-    copyright: '© 2026 Biswanath Das · skye.is-a.dev'
+    copyright: '© 2026 Biswanath Das (sky) · skye.is-a.dev'
   }
 };

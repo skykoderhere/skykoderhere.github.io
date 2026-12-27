@@ -1,69 +1,43 @@
 /**
- * Refined Neo-Brutalist Bento Grid Portfolio
- * Color-blocked 4-column asymmetric layout with live personal + Pawjects org stats,
- * clickable project cards opening a full detail modal, curated playlist controls,
- * tabbed stack workbench, and footer back-to-top button.
+ * sky | Refined Neo-Brutalist Bento Grid Portfolio
+ * - Typographic Intro card (no avatar image in UI)
+ * - Single featured track (Gone, Gone, Gone)
+ * - Live GitHub + Pawjects org telemetry & contribution snake
+ * - Compact Technical Stack section (no filtering)
+ * - Pawjects Hub heading + 5 project cards with inline expandable captions
+ * - Certificates section tailored to tech stack & age
+ * - Hole-free Connect directory (no Google Developer Profile)
  */
 
 import { PORTFOLIO_DATA } from '../../data/portfolioData.js';
-import type { ConnectLink, ProjectItem, StackGroup } from '../../types.js';
-
-function renderStackTabs(groups: StackGroup[]): string {
-  const totalItems = groups.reduce((sum, group) => sum + group.items.length, 0);
-
-  const allTab = `
-    <button
-        type="button"
-        class="stack-tab is-active"
-        role="tab"
-        id="stack-tab-all"
-        aria-selected="true"
-        aria-controls="stack-panel-grid"
-        data-stack-tab="all"
-    >
-        <span>All</span>
-        <span class="stack-tab-count">(${totalItems})</span>
-    </button>
-  `;
-
-  const groupTabs = groups
-    .map(
-      (group) => `
-        <button
-            type="button"
-            class="stack-tab"
-            role="tab"
-            id="stack-tab-${group.id}"
-            aria-selected="false"
-            aria-controls="stack-panel-grid"
-            data-stack-tab="${group.id}"
-            tabindex="-1"
-        >
-            <span>${group.shortLabel}</span>
-            <span class="stack-tab-count">(${group.items.length})</span>
-        </button>
-      `
-    )
-    .join('');
-
-  return allTab + groupTabs;
-}
+import type { CertificateItem, ConnectLink, ProjectItem, StackGroup } from '../../types.js';
 
 function renderStackGroup(group: StackGroup): string {
-  const tagsHtml = group.items
-    .map((item) => `<span class="stack-cell">${item}</span>`)
+  const itemsHtml = group.items
+    .map((item) => `<li class="stack-item">${item}</li>`)
     .join('');
 
   return `
-    <div class="stack-group" data-stack-group="${group.id}">
+    <div class="stack-group">
         <h3 class="stack-group-title">${group.label}</h3>
-        <div class="stack-matrix">${tagsHtml}</div>
+        <ul class="stack-list">${itemsHtml}</ul>
     </div>
   `;
 }
 
 function renderProjectBlock(project: ProjectItem): string {
   const stackLine = project.tags.join(' · ');
+
+  const specsHtml = project.specs
+    .map(
+      (spec) => `
+        <div class="project-spec-row">
+            <dt>${spec.label}</dt>
+            <dd>${spec.value}</dd>
+        </div>
+      `
+    )
+    .join('');
 
   const liveLinkHtml =
     project.liveUrl && project.liveLabel
@@ -98,22 +72,39 @@ function renderProjectBlock(project: ProjectItem): string {
     ? `<span class="project-handle-text">${project.handleLabel}</span>`
     : '';
 
+  const repoStatsSlot = project.githubRepoName
+    ? `<div class="project-live-stats" data-project-live="${project.githubRepoName}" hidden></div>`
+    : '';
+
   return `
-    <article class="project-cell is-clickable ${project.spanClass} cell-${project.surface}" data-project-id="${project.id}">
+    <article class="project-cell ${project.spanClass} cell-${project.surface}" data-project-id="${project.id}">
         <div class="project-cell-top">
-            <div class="project-meta-row">
-                <p class="project-meta"><span class="project-idx">${project.index}</span> · ${project.category} · ${stackLine}</p>
-                <button
-                    type="button"
-                    class="project-detail-trigger"
-                    data-open-project="${project.id}"
-                    aria-label="Open details for ${project.title}"
-                >
-                    Details +
-                </button>
-            </div>
+            <p class="project-meta"><span class="project-idx">${project.index}</span> · ${project.category} · ${stackLine}</p>
             <h3 class="project-title">${project.title}</h3>
-            <p class="project-desc">${project.description}</p>
+
+            <button
+                type="button"
+                class="project-caption-toggle"
+                aria-expanded="false"
+                aria-controls="proj-expand-${project.id}"
+                data-caption-toggle
+            >
+                <span class="project-desc">${project.description}</span>
+                <span class="project-caption-indicator" aria-hidden="true">
+                    <span class="caption-state-word">More</span>
+                    <span class="caption-chevron">↓</span>
+                </span>
+            </button>
+
+            <div class="project-expand-panel" id="proj-expand-${project.id}" hidden>
+                <div class="project-expand-inner">
+                    <p class="project-overview">${project.overview}</p>
+                    ${repoStatsSlot}
+                    <dl class="project-specs-list">
+                        ${specsHtml}
+                    </dl>
+                </div>
+            </div>
         </div>
 
         <div class="project-actions">
@@ -125,13 +116,36 @@ function renderProjectBlock(project: ProjectItem): string {
   `;
 }
 
+function renderCertificateCard(cert: CertificateItem): string {
+  const skillsLine = cert.skills.join(' · ');
+
+  return `
+    <article class="cert-cell">
+        <div class="cert-top">
+            <div class="cert-meta-row">
+                <span class="cert-idx">${cert.index}</span>
+                <span class="cert-domain">${cert.domain} · ${cert.year}</span>
+            </div>
+            <h3 class="cert-title">${cert.title}</h3>
+            <p class="cert-issuer">${cert.issuer}</p>
+            <p class="cert-skills">${skillsLine}</p>
+        </div>
+
+        <div class="cert-foot">
+            <span class="cert-id">${cert.credentialId}</span>
+        </div>
+    </article>
+  `;
+}
+
 function renderConnectButton(link: ConnectLink): string {
+  const wideClass = link.spanWide ? ' connect-btn-wide' : '';
   return `
     <a
         href="${link.url}"
         target="_blank"
         rel="noopener noreferrer"
-        class="connect-btn connect-${link.variant}"
+        class="connect-btn connect-${link.variant}${wideClass}"
         aria-label="${link.name}: ${link.detail}"
     >
         <span class="connect-btn-text">
@@ -150,10 +164,11 @@ export function renderBentoPortfolio(): HTMLElement {
 
   const {
     profile,
-    playlist,
+    nowPlaying,
     pawjects,
     stackGroups,
     projects,
+    certificates,
     connectLinks,
     footer,
     githubUsername,
@@ -161,34 +176,19 @@ export function renderBentoPortfolio(): HTMLElement {
     contributionSnake
   } = PORTFOLIO_DATA;
 
-  const firstTrack = playlist[0];
-  const totalStackItems = stackGroups.reduce((sum, group) => sum + group.items.length, 0);
-  const stackTabsHtml = renderStackTabs(stackGroups);
   const stackHtml = stackGroups.map((group) => renderStackGroup(group)).join('');
   const projectsHtml = projects.map((project) => renderProjectBlock(project)).join('');
+  const certificatesHtml = certificates.map((cert) => renderCertificateCard(cert)).join('');
   const connectHtml = connectLinks.map((link) => renderConnectButton(link)).join('');
 
   main.innerHTML = `
     <div class="bento-grid">
-        <!-- 1. INTRO / BIO TILE (md:col-span-2 md:row-span-2) -->
+        <!-- 1. INTRO / BIO TILE (md:col-span-2 md:row-span-2, typographic without avatar) -->
         <section class="bento-card card-white span-2 row-span-2 intro-card" aria-label="Introduction">
             <div class="intro-top">
                 <div class="intro-identity">
-                    <div class="intro-avatar-frame" data-fallback="BD">
-                        <img
-                            src="${profile.avatar}"
-                            alt="${profile.fullName} (${profile.alias})"
-                            class="intro-avatar-img"
-                            width="80"
-                            height="80"
-                            referrerpolicy="no-referrer"
-                            loading="eager"
-                        />
-                    </div>
-                    <div class="intro-name-block">
-                        <h1 class="intro-name">${profile.fullName}</h1>
-                        <p class="intro-handle">${profile.alias} · ${profile.handle} · ${profile.location}</p>
-                    </div>
+                    <p class="intro-kicker">${profile.alias} · ${profile.handle} · ${profile.location}</p>
+                    <h1 class="intro-name">${profile.fullName}</h1>
                 </div>
 
                 <p class="intro-status-line">${profile.availability}</p>
@@ -203,8 +203,8 @@ export function renderBentoPortfolio(): HTMLElement {
                 </div>
 
                 <div class="intro-actions">
-                    <a href="#projects" class="nb-button nb-button-yellow">
-                        <span>Selected Projects</span>
+                    <a href="#pawjects" class="nb-button nb-button-yellow">
+                        <span>Explore Pawjects</span>
                         <span aria-hidden="true">↓</span>
                     </a>
                     <a
@@ -220,21 +220,17 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
         </section>
 
-        <!-- 2. NOW PLAYING PLAYLIST TILE (md:col-span-2) -->
-        <section class="bento-card card-blue span-2 tablet-span-1 now-playing-card" aria-label="Now Playing Playlist">
+        <!-- 2. NOW PLAYING SINGLE TRACK TILE (md:col-span-2, Cobalt Blue #2563EB) -->
+        <section class="bento-card card-blue span-2 tablet-span-1 now-playing-card" aria-label="Now Playing">
             <div class="card-header-line">
-                <span class="mono-kicker kicker-light">Playlist · <span id="np-track-index">01 / ${String(playlist.length).padStart(2, '0')}</span></span>
-                <div class="np-controls">
-                    <button type="button" class="np-skip-btn" id="np-prev-btn" aria-label="Previous track">‹</button>
-                    <button type="button" class="np-toggle-btn" id="np-play-btn" aria-pressed="true">Pause</button>
-                    <button type="button" class="np-skip-btn" id="np-next-btn" aria-label="Next track">›</button>
-                </div>
+                <span class="mono-kicker kicker-light">Now Playing</span>
+                <button type="button" class="np-toggle-btn" id="np-play-btn" aria-pressed="true">Pause</button>
             </div>
 
             <div class="np-body">
                 <div class="np-track-meta">
-                    <h2 class="np-title" id="np-track-title">${firstTrack.track}</h2>
-                    <p class="np-artist" id="np-track-artist">${firstTrack.artist}</p>
+                    <h2 class="np-title" id="np-track-title">${nowPlaying.track}</h2>
+                    <p class="np-artist" id="np-track-artist">${nowPlaying.artist}</p>
                 </div>
 
                 <div class="np-eq is-playing" id="np-equalizer" aria-hidden="true">
@@ -255,8 +251,8 @@ export function renderBentoPortfolio(): HTMLElement {
                     tabindex="0"
                     aria-label="Track playback position"
                     aria-valuemin="0"
-                    aria-valuemax="${firstTrack.durationSeconds}"
-                    aria-valuenow="${firstTrack.initialElapsedSeconds ?? 0}"
+                    aria-valuemax="${nowPlaying.durationSeconds}"
+                    aria-valuenow="${nowPlaying.initialElapsedSeconds ?? 0}"
                     title="Click or use arrow keys to seek"
                 >
                     <div class="np-progress-bar" id="np-progress-fill"></div>
@@ -346,49 +342,24 @@ export function renderBentoPortfolio(): HTMLElement {
             </div>
         </section>
 
-        <!-- 5. TABBED TECHNICAL STACK TILE (md:col-span-4, Acid Lime #84CC16) -->
+        <!-- 5. COMPACT TECHNICAL STACK (md:col-span-4, Acid Lime #84CC16) -->
         <section id="stack" class="bento-card card-lime span-4 stack-card" aria-label="Technical Stack">
             <div class="stack-header">
                 <h2 class="section-heading">Technical Stack</h2>
-                <span class="stack-count-readout" id="stack-count-readout" aria-live="polite">Showing all ${totalStackItems} items</span>
             </div>
 
-            <div class="stack-tabbar" role="tablist" aria-label="Filter technical stack">
-                ${stackTabsHtml}
-            </div>
-
-            <div class="stack-groups-grid" id="stack-panel-grid" role="tabpanel" data-mode="all">
+            <div class="stack-groups-grid">
                 ${stackHtml}
             </div>
         </section>
 
-        <!-- 6. SELECTED PROJECTS BENTO (md:col-span-4, 6 Pawjects Entries + Live Org Strip) -->
-        <section id="projects" class="bento-card card-white span-4 projects-card" aria-label="Selected Projects">
-            <div class="projects-header-band">
-                <div>
-                    <h2 class="section-heading">Selected Projects</h2>
-                    <p class="section-meta">${projects.length} projects · Click any card for specs</p>
-                </div>
-                <a
-                    href="${pawjects.orgUrl}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="nb-button nb-button-white nb-button-sm"
-                >
-                    <span>All Pawjects Repos</span>
-                    <span aria-hidden="true">↗</span>
-                </a>
-            </div>
-
-            <div class="projects-asymmetric-grid">
-                ${projectsHtml}
-            </div>
-
-            <div id="pawjects" class="pawjects-band">
+        <!-- 6. PAWJECTS HUB & 5 PROJECTS (md:col-span-4, Hub Header + Expandable Captions Grid) -->
+        <section id="pawjects" class="bento-card card-white span-4 projects-card" aria-label="Pawjects Hub and Projects">
+            <div id="projects" class="pawjects-hub-header">
                 <div class="pawjects-top-row">
                     <div class="pawjects-copy">
-                        <p class="pawjects-kicker">${pawjects.role}</p>
-                        <h3 class="pawjects-title">${pawjects.name}</h3>
+                        <p class="pawjects-kicker">${pawjects.kicker}</p>
+                        <h2 class="pawjects-hub-title">${pawjects.name}</h2>
                         <p class="pawjects-desc">${pawjects.description}</p>
                     </div>
                     <div class="pawjects-actions">
@@ -437,10 +408,31 @@ export function renderBentoPortfolio(): HTMLElement {
                         <span class="paw-latest-val" id="paw-latest-repo-text">Loading latest push…</span>
                     </a>
                 </div>
+
+                <div class="pawjects-subbar">
+                    <span class="pawjects-subbar-count">${projects.length} projects in this hub</span>
+                    <span class="pawjects-subbar-hint">Click any project caption below to expand specs</span>
+                </div>
+            </div>
+
+            <div class="projects-asymmetric-grid">
+                ${projectsHtml}
             </div>
         </section>
 
-        <!-- 7. FOOTER / CONNECT BAR (md:col-span-4, Signal Yellow #FACC15, 3x4 Balanced Grid) -->
+        <!-- 7. CERTIFICATES SECTION (md:col-span-4, 3x2 Ruled Neo-Brutalist Grid) -->
+        <section id="certificates" class="bento-card card-white span-4 certs-card" aria-label="Certificates">
+            <div class="certs-header">
+                <h2 class="section-heading">Certificates</h2>
+                <span class="certs-count-readout">${certificates.length} entries</span>
+            </div>
+
+            <div class="certs-grid">
+                ${certificatesHtml}
+            </div>
+        </section>
+
+        <!-- 8. FOOTER / CONNECT BAR (md:col-span-4, Signal Yellow #FACC15, Hole-Free 11-Link Grid) -->
         <section id="connect" class="bento-card card-yellow span-4 connect-card" aria-label="Links and Contact">
             <div class="connect-header">
                 <div>
@@ -464,16 +456,6 @@ export function renderBentoPortfolio(): HTMLElement {
         </section>
     </div>
   `;
-
-  // Graceful fallback if avatar fails to load
-  const avatarImg = main.querySelector<HTMLImageElement>('.intro-avatar-img');
-  const avatarFrame = main.querySelector<HTMLElement>('.intro-avatar-frame');
-  if (avatarImg && avatarFrame) {
-    avatarImg.addEventListener('error', () => {
-      avatarFrame.classList.add('is-fallback');
-      avatarImg.style.display = 'none';
-    });
-  }
 
   return main;
 }

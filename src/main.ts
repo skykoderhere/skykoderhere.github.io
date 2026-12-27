@@ -1,5 +1,5 @@
 /**
- * skye | Neo-Brutalist Bento Grid Portfolio
+ * sky | Neo-Brutalist Bento Grid Portfolio
  * Main TypeScript Entry Point
  */
 
@@ -12,11 +12,10 @@ import {
 } from './githubTelemetry.js';
 import {
   initActiveNavTracking,
+  initExpandableProjects,
   initMobileMenu,
-  initScrollProgressRuler,
-  initStackTabs
+  initScrollProgressRuler
 } from './ui/interactions.js';
-import { initProjectModal } from './ui/components/projectModal.js';
 import { initHaptics } from './haptics.js';
 
 export function initApp(): void {
@@ -28,8 +27,7 @@ export function initApp(): void {
   initScrollProgressRuler();
   initActiveNavTracking();
   initMobileMenu();
-  initStackTabs();
-  initProjectModal();
+  initExpandableProjects();
   initHaptics();
 }
 

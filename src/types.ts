@@ -1,5 +1,5 @@
 /**
- * skye | Portfolio Type Definitions
+ * sky | Portfolio Type Definitions
  */
 
 export interface ProjectSpec {
@@ -22,7 +22,7 @@ export interface ProjectItem {
   liveUrl?: string;
   liveLabel?: string;
   handleLabel?: string;
-  spanClass: 'proj-wide' | 'proj-narrow' | 'proj-half';
+  spanClass: 'proj-wide' | 'proj-narrow' | 'proj-third';
   surface: 'yellow' | 'white' | 'paper';
 }
 
@@ -36,8 +36,18 @@ export interface TrackItem {
 export interface StackGroup {
   id: string;
   label: string;
-  shortLabel: string;
   items: string[];
+}
+
+export interface CertificateItem {
+  id: string;
+  index: string;
+  title: string;
+  issuer: string;
+  year: string;
+  domain: string;
+  skills: string[];
+  credentialId: string;
 }
 
 export interface ConnectLink {
@@ -46,6 +56,7 @@ export interface ConnectLink {
   detail: string;
   url: string;
   variant: 'dark' | 'blue' | 'yellow' | 'white';
+  spanWide?: boolean;
 }
 
 export interface GitHubUserResponse {

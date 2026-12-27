@@ -3,7 +3,7 @@
  * - Scroll Progress Ruler (rAF + transform: scaleX)
  * - Active Navigation Highlighting (desktop + mobile links)
  * - Compact Mobile Dropdown Menu (outside click, ESC, link click)
- * - Tabbed Stack Section (tablist with keyboard navigation & live count)
+ * - Expandable Project Captions (inline disclosure with live repo stats)
  */
 
 import { triggerHaptic } from '../haptics.js';
@@ -129,85 +129,31 @@ export function initMobileMenu(): void {
   }, { passive: true });
 }
 
-export function initStackTabs(): void {
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stack-tab]'));
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-stack-group]'));
-  const grid = document.getElementById('stack-panel-grid');
-  const countEl = document.getElementById('stack-count-readout');
+export function initExpandableProjects(): void {
+  const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-caption-toggle]'));
 
-  if (tabs.length === 0 || groups.length === 0) return;
+  for (const toggle of toggles) {
+    const panelId = toggle.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    const card = toggle.closest<HTMLElement>('.project-cell');
+    const wordEl = toggle.querySelector<HTMLElement>('.caption-state-word');
 
-  const animateReveal = (el: HTMLElement): void => {
-    if (prefersReducedMotion()) return;
-    el.classList.remove('is-switching');
-    void el.offsetWidth;
-    el.classList.add('is-switching');
-  };
+    if (!panel) continue;
 
-  const applyTab = (tabId: string, shouldFocus: boolean, animate: boolean): void => {
-    let visibleItems = 0;
-
-    for (const tab of tabs) {
-      const selected = tab.dataset.stackTab === tabId;
-      tab.classList.toggle('is-active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected && shouldFocus) {
-        tab.focus();
+    toggle.addEventListener('click', () => {
+      const nextExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(nextExpanded));
+      panel.hidden = !nextExpanded;
+      card?.classList.toggle('is-expanded', nextExpanded);
+      if (wordEl) {
+        wordEl.textContent = nextExpanded ? 'Less' : 'More';
       }
-    }
-
-    if (grid) {
-      grid.dataset.mode = tabId === 'all' ? 'all' : 'single';
-    }
-
-    for (const group of groups) {
-      const show = tabId === 'all' || group.dataset.stackGroup === tabId;
-      group.hidden = !show;
-      if (show) {
-        visibleItems += group.querySelectorAll('.stack-cell').length;
-        if (animate) animateReveal(group);
+      if (nextExpanded && !prefersReducedMotion()) {
+        panel.classList.remove('is-opening');
+        void panel.offsetWidth;
+        panel.classList.add('is-opening');
       }
-    }
-
-    if (countEl) {
-      countEl.textContent =
-        tabId === 'all'
-          ? `Showing all ${visibleItems} items`
-          : `Showing ${visibleItems} items`;
-    }
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      const id = tab.dataset.stackTab;
-      if (!id) return;
-      applyTab(id, false, true);
       triggerHaptic(8);
     });
-
-    tab.addEventListener('keydown', (event: KeyboardEvent) => {
-      let nextIndex = -1;
-      if (event.key === 'ArrowRight') {
-        nextIndex = (index + 1) % tabs.length;
-      } else if (event.key === 'ArrowLeft') {
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (event.key === 'Home') {
-        nextIndex = 0;
-      } else if (event.key === 'End') {
-        nextIndex = tabs.length - 1;
-      }
-
-      if (nextIndex >= 0) {
-        event.preventDefault();
-        const nextId = tabs[nextIndex].dataset.stackTab;
-        if (nextId) {
-          applyTab(nextId, true, true);
-        }
-      }
-    });
-  });
-
-  applyTab('all', false, false);
+  }
 }
-

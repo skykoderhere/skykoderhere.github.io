@@ -11,13 +11,13 @@ export function renderNavbar(): HTMLElement {
 
   header.innerHTML = `
     <div class="site-header-inner">
-        <a href="#top" class="brand-mark" aria-label="Biswanath Das homepage">skye.</a>
+        <a href="#top" class="brand-mark" aria-label="Biswanath Das homepage">sky.</a>
 
         <nav class="site-nav" aria-label="Primary navigation">
             <a href="#contributions" class="site-nav-link">Activity</a>
             <a href="#stack" class="site-nav-link">Stack</a>
-            <a href="#projects" class="site-nav-link">Projects</a>
             <a href="#pawjects" class="site-nav-link">Pawjects</a>
+            <a href="#certificates" class="site-nav-link">Certificates</a>
             <a href="#connect" class="site-nav-link">Connect</a>
         </nav>
 
@@ -52,8 +52,8 @@ export function renderNavbar(): HTMLElement {
     <nav class="mobile-menu-panel" id="mobile-menu-panel" aria-label="Mobile navigation" hidden>
         <a href="#contributions" class="mobile-menu-link" data-mobile-nav>Activity</a>
         <a href="#stack" class="mobile-menu-link" data-mobile-nav>Stack</a>
-        <a href="#projects" class="mobile-menu-link" data-mobile-nav>Projects</a>
         <a href="#pawjects" class="mobile-menu-link" data-mobile-nav>Pawjects</a>
+        <a href="#certificates" class="mobile-menu-link" data-mobile-nav>Certificates</a>
         <a href="#connect" class="mobile-menu-link" data-mobile-nav>Connect</a>
     </nav>
   `;

@@ -1,5 +1,5 @@
 /**
- * Live GitHub REST API Client (Personal + Pawjects Org) & Playlist Controller
+ * Live GitHub REST API Client (Personal + Pawjects Org) & Single-Track Player Controller
  * Endpoints:
  *  - https://api.github.com/users/skykoderhere
  *  - https://api.github.com/users/skykoderhere/repos?sort=pushed&per_page=1
@@ -65,6 +65,34 @@ function getTopLanguage(repos: GitHubRepoResponse[]): string {
     }
   });
   return topLang || '—';
+}
+
+function populateInlineProjectStats(): void {
+  const slots = document.querySelectorAll<HTMLElement>('[data-project-live]');
+  for (const slot of slots) {
+    const repoName = slot.dataset.projectLive;
+    const repo = getCachedOrgRepo(repoName);
+    if (!repo) {
+      slot.hidden = true;
+      slot.innerHTML = '';
+      continue;
+    }
+
+    const stars = typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0;
+    const forks = typeof repo.forks_count === 'number' ? repo.forks_count : 0;
+    const lang = repo.language || '—';
+
+    slot.innerHTML = `
+      <span class="pls-item"><strong>${stars}</strong> stars</span>
+      <span class="pls-sep" aria-hidden="true">·</span>
+      <span class="pls-item"><strong>${forks}</strong> forks</span>
+      <span class="pls-sep" aria-hidden="true">·</span>
+      <span class="pls-item"><strong>${lang}</strong></span>
+      <span class="pls-sep" aria-hidden="true">·</span>
+      <span class="pls-item">Pushed ${formatPushDate(repo.pushed_at)}</span>
+    `;
+    slot.hidden = false;
+  }
 }
 
 export function initGitHubTelemetry(): void {
@@ -152,7 +180,7 @@ export function initGitHubTelemetry(): void {
         }
       }
 
-      // Pawjects org repos list (stars, top language, latest pushed, modal cache)
+      // Pawjects org repos list (stars, top language, latest pushed, inline project stats)
       if (orgReposRes.status === 'fulfilled') {
         if (orgReposRes.value.ok) {
           anyOk = true;
@@ -179,6 +207,8 @@ export function initGitHubTelemetry(): void {
             const langPrefix = latestOrgRepo.language ? `${latestOrgRepo.language} · ` : '';
             pawLatestText.textContent = `${latestOrgRepo.name} (${langPrefix}${formatPushDate(latestOrgRepo.pushed_at)})`;
           }
+
+          populateInlineProjectStats();
         } else if (orgReposRes.value.status === 403 || orgReposRes.value.status === 429) {
           rateLimited = true;
         }
@@ -216,7 +246,6 @@ export function initGitHubTelemetry(): void {
           statusEl.textContent = rateLimited ? 'Partial' : 'Live';
           statusEl.dataset.state = rateLimited ? 'offline' : 'live';
         }
-        document.dispatchEvent(new CustomEvent('github:data-updated'));
       }
     } catch {
       if (statusEl) {
@@ -237,14 +266,7 @@ export function initGitHubTelemetry(): void {
 }
 
 export function initNowPlayingWidget(): void {
-  const tracks = PORTFOLIO_DATA.playlist;
-  if (tracks.length === 0) return;
-
-  const titleEl = document.getElementById('np-track-title');
-  const artistEl = document.getElementById('np-track-artist');
-  const indexEl = document.getElementById('np-track-index');
-  const prevBtn = document.getElementById('np-prev-btn');
-  const nextBtn = document.getElementById('np-next-btn');
+  const track = PORTFOLIO_DATA.nowPlaying;
   const playBtn = document.getElementById('np-play-btn');
   const eqWrap = document.getElementById('np-equalizer');
   const progressFill = document.getElementById('np-progress-fill');
@@ -252,25 +274,13 @@ export function initNowPlayingWidget(): void {
   const totalEl = document.getElementById('np-total');
   const progressTrack = document.getElementById('np-progress-track');
 
-  let currentIndex = 0;
-  let elapsed = tracks[0].initialElapsedSeconds ?? 0;
+  let elapsed = track.initialElapsedSeconds ?? 0;
   let isPlaying = true;
 
-  function renderTrackMeta(): void {
-    const active = tracks[currentIndex];
-    if (titleEl) titleEl.textContent = active.track;
-    if (artistEl) artistEl.textContent = active.artist;
-    if (indexEl) {
-      indexEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`;
-    }
-    if (totalEl) totalEl.textContent = formatClock(active.durationSeconds);
-    if (progressTrack) {
-      progressTrack.setAttribute('aria-valuemax', String(active.durationSeconds));
-    }
-  }
+  if (totalEl) totalEl.textContent = formatClock(track.durationSeconds);
 
   function syncUI(): void {
-    const duration = tracks[currentIndex].durationSeconds;
+    const duration = track.durationSeconds;
     const ratio = Math.min(1, Math.max(0, elapsed / duration));
     if (progressFill) progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     if (elapsedEl) elapsedEl.textContent = formatClock(elapsed);
@@ -285,18 +295,6 @@ export function initNowPlayingWidget(): void {
     eqWrap?.classList.toggle('is-playing', isPlaying);
   }
 
-  function switchTrack(delta: number): void {
-    currentIndex = (currentIndex + delta + tracks.length) % tracks.length;
-    elapsed = 0;
-    isPlaying = true;
-    renderTrackMeta();
-    syncUI();
-    triggerHaptic(8);
-  }
-
-  prevBtn?.addEventListener('click', () => switchTrack(-1));
-  nextBtn?.addEventListener('click', () => switchTrack(1));
-
   playBtn?.addEventListener('click', () => {
     isPlaying = !isPlaying;
     syncUI();
@@ -306,17 +304,15 @@ export function initNowPlayingWidget(): void {
   progressTrack?.addEventListener('click', (e: MouseEvent) => {
     const rect = progressTrack.getBoundingClientRect();
     if (rect.width <= 0) return;
-    const duration = tracks[currentIndex].durationSeconds;
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    elapsed = Math.floor(ratio * duration);
+    elapsed = Math.floor(ratio * track.durationSeconds);
     syncUI();
   });
 
   progressTrack?.addEventListener('keydown', (e: KeyboardEvent) => {
-    const duration = tracks[currentIndex].durationSeconds;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      elapsed = Math.min(duration, elapsed + 5);
+      elapsed = Math.min(track.durationSeconds, elapsed + 5);
       syncUI();
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
@@ -325,19 +321,11 @@ export function initNowPlayingWidget(): void {
     }
   });
 
-  renderTrackMeta();
   syncUI();
 
   window.setInterval(() => {
     if (!isPlaying) return;
-    const duration = tracks[currentIndex].durationSeconds;
-    if (elapsed + 1 >= duration) {
-      currentIndex = (currentIndex + 1) % tracks.length;
-      elapsed = 0;
-      renderTrackMeta();
-    } else {
-      elapsed += 1;
-    }
+    elapsed = elapsed + 1 >= track.durationSeconds ? 0 : elapsed + 1;
     syncUI();
   }, 1000);
 }
